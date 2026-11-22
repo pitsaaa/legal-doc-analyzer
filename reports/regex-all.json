@@ -1,0 +1,302 @@
+{
+  "backend": "regex",
+  "model": null,
+  "prompt_sha256": null,
+  "implementation_sha256": "8eac618177830e36ad23b7a2449a96615949a2a0d86584dd87eaf90bf9a2e4fa",
+  "documents": 510,
+  "failed_documents": 0,
+  "validation_warnings": 0,
+  "metric": "micro token-position span overlap; tokenizer=Unicode \\w+",
+  "overall": {
+    "token_span": {
+      "precision": 0.4493480564935545,
+      "recall": 0.2684706575362639,
+      "f1": 0.3361204321693278,
+      "tp": 36461,
+      "fp": 44681,
+      "fn": 99349
+    },
+    "presence": {
+      "precision": 0.9148936170212766,
+      "recall": 0.5071311025781678,
+      "f1": 0.652549850008823,
+      "tp": 1849,
+      "fp": 172,
+      "fn": 1797
+    },
+    "span_exact_match": 0.45065359477124184,
+    "positive_span_exact_match": 0.12506856829402085,
+    "positive_cases": 3646,
+    "cases": 6120
+  },
+  "per_field": {
+    "document_name": {
+      "token_span": {
+        "precision": 0.39668174962292607,
+        "recall": 0.1492622020431328,
+        "f1": 0.21690721649484537,
+        "tp": 263,
+        "fp": 400,
+        "fn": 1499
+      },
+      "presence": {
+        "precision": 1.0,
+        "recall": 0.43333333333333335,
+        "f1": 0.6046511627906976,
+        "tp": 221,
+        "fp": 0,
+        "fn": 289
+      },
+      "span_exact_match": 0.17058823529411765,
+      "positive_span_exact_match": 0.17058823529411765,
+      "positive_cases": 510,
+      "cases": 510
+    },
+    "parties": {
+      "token_span": {
+        "precision": 0.41539065567334116,
+        "recall": 0.24291126162323498,
+        "f1": 0.3065555957986237,
+        "tp": 2116,
+        "fp": 2978,
+        "fn": 6595
+      },
+      "presence": {
+        "precision": 0.9976958525345622,
+        "recall": 0.8506876227897839,
+        "f1": 0.9183457051961824,
+        "tp": 433,
+        "fp": 1,
+        "fn": 76
+      },
+      "span_exact_match": 0.0,
+      "positive_span_exact_match": 0.0,
+      "positive_cases": 509,
+      "cases": 510
+    },
+    "agreement_date": {
+      "token_span": {
+        "precision": 0.19458128078817735,
+        "recall": 0.13277310924369748,
+        "f1": 0.15784215784215785,
+        "tp": 237,
+        "fp": 981,
+        "fn": 1548
+      },
+      "presence": {
+        "precision": 0.9595959595959596,
+        "recall": 0.40425531914893614,
+        "f1": 0.5688622754491018,
+        "tp": 190,
+        "fp": 8,
+        "fn": 280
+      },
+      "span_exact_match": 0.12745098039215685,
+      "positive_span_exact_match": 0.07021276595744681,
+      "positive_cases": 470,
+      "cases": 510
+    },
+    "effective_date": {
+      "token_span": {
+        "precision": 0.47101449275362317,
+        "recall": 0.04100946372239748,
+        "f1": 0.07544979686593152,
+        "tp": 195,
+        "fp": 219,
+        "fn": 4560
+      },
+      "presence": {
+        "precision": 0.925531914893617,
+        "recall": 0.2230769230769231,
+        "f1": 0.359504132231405,
+        "tp": 87,
+        "fp": 7,
+        "fn": 303
+      },
+      "span_exact_match": 0.3156862745098039,
+      "positive_span_exact_match": 0.12307692307692308,
+      "positive_cases": 390,
+      "cases": 510
+    },
+    "expiration_date": {
+      "token_span": {
+        "precision": 0.463768115942029,
+        "recall": 0.005420972386921904,
+        "f1": 0.010716677829872739,
+        "tp": 96,
+        "fp": 111,
+        "fn": 17613
+      },
+      "presence": {
+        "precision": 0.9272727272727272,
+        "recall": 0.1234866828087167,
+        "f1": 0.21794871794871795,
+        "tp": 51,
+        "fp": 4,
+        "fn": 362
+      },
+      "span_exact_match": 0.18235294117647058,
+      "positive_span_exact_match": 0.0,
+      "positive_cases": 413,
+      "cases": 510
+    },
+    "renewal_term": {
+      "token_span": {
+        "precision": 0.6009307135470527,
+        "recall": 0.535674778761062,
+        "f1": 0.5664294765571694,
+        "tp": 5811,
+        "fp": 3859,
+        "fn": 5037
+      },
+      "presence": {
+        "precision": 0.8740740740740741,
+        "recall": 0.6704545454545454,
+        "f1": 0.7588424437299035,
+        "tp": 118,
+        "fp": 17,
+        "fn": 58
+      },
+      "span_exact_match": 0.7235294117647059,
+      "positive_span_exact_match": 0.29545454545454547,
+      "positive_cases": 176,
+      "cases": 510
+    },
+    "renewal_notice": {
+      "token_span": {
+        "precision": 0.24068783650148334,
+        "recall": 0.711432283208834,
+        "f1": 0.359688013136289,
+        "tp": 4381,
+        "fp": 13821,
+        "fn": 1777
+      },
+      "presence": {
+        "precision": 0.4918032786885246,
+        "recall": 0.8108108108108109,
+        "f1": 0.6122448979591837,
+        "tp": 90,
+        "fp": 93,
+        "fn": 21
+      },
+      "span_exact_match": 0.6843137254901961,
+      "positive_span_exact_match": 0.38738738738738737,
+      "positive_cases": 111,
+      "cases": 510
+    },
+    "governing_law": {
+      "token_span": {
+        "precision": 0.5197215777262181,
+        "recall": 0.9116113442706346,
+        "f1": 0.6620180096975294,
+        "tp": 14336,
+        "fp": 13248,
+        "fn": 1390
+      },
+      "presence": {
+        "precision": 0.9791666666666666,
+        "recall": 0.9679633867276888,
+        "f1": 0.9735327963176065,
+        "tp": 423,
+        "fp": 9,
+        "fn": 14
+      },
+      "span_exact_match": 0.46862745098039216,
+      "positive_span_exact_match": 0.40045766590389015,
+      "positive_cases": 437,
+      "cases": 510
+    },
+    "termination_for_convenience": {
+      "token_span": {
+        "precision": 0.2960497114957834,
+        "recall": 0.07459181391187654,
+        "f1": 0.11916033943724877,
+        "tp": 667,
+        "fp": 1586,
+        "fn": 8275
+      },
+      "presence": {
+        "precision": 0.7457627118644068,
+        "recall": 0.24043715846994534,
+        "f1": 0.36363636363636365,
+        "tp": 44,
+        "fp": 15,
+        "fn": 139
+      },
+      "span_exact_match": 0.6235294117647059,
+      "positive_span_exact_match": 0.03278688524590164,
+      "positive_cases": 183,
+      "cases": 510
+    },
+    "liability_cap": {
+      "token_span": {
+        "precision": 0.515839808726838,
+        "recall": 0.10774301480686159,
+        "f1": 0.1782542239847978,
+        "tp": 4315,
+        "fp": 4050,
+        "fn": 35734
+      },
+      "presence": {
+        "precision": 0.9570552147239264,
+        "recall": 0.5672727272727273,
+        "f1": 0.7123287671232876,
+        "tp": 156,
+        "fp": 7,
+        "fn": 119
+      },
+      "span_exact_match": 0.44901960784313727,
+      "positive_span_exact_match": 0.0036363636363636364,
+      "positive_cases": 275,
+      "cases": 510
+    },
+    "uncapped_liability": {
+      "token_span": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 204,
+        "fn": 12112
+      },
+      "presence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 6,
+        "fn": 111
+      },
+      "span_exact_match": 0.7705882352941177,
+      "positive_span_exact_match": 0.0,
+      "positive_cases": 111,
+      "cases": 510
+    },
+    "liquidated_damages": {
+      "token_span": {
+        "precision": 0.5564116675839296,
+        "recall": 0.5575623879773887,
+        "f1": 0.556986433441223,
+        "tp": 4044,
+        "fp": 3224,
+        "fn": 3209
+      },
+      "presence": {
+        "precision": 0.8780487804878049,
+        "recall": 0.5901639344262295,
+        "f1": 0.7058823529411765,
+        "tp": 36,
+        "fp": 5,
+        "fn": 25
+      },
+      "span_exact_match": 0.8921568627450981,
+      "positive_span_exact_match": 0.18032786885245902,
+      "positive_cases": 61,
+      "cases": 510
+    }
+  },
+  "usage": {},
+  "split": "all",
+  "cuad_revision": "67faa0e6023b04fcaae6cc09497ab00e5d63a2a2",
+  "selection_sha256": "e05e844e95eab28661b620c94fcb76194a1a2db0745e7db9f4b0fbd544cc39f4"
+}
