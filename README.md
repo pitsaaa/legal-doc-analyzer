@@ -193,17 +193,34 @@ Contract Review*, NeurIPS 2021. Набор публикуется под
 
 ```text
 src/legal_doc_analyzer/
-  schema.py          # общие поля, цитаты и формат предсказаний
+  schema.py          # общие поля, цитаты и формат предсказаний (CUAD)
   dataset.py         # загрузка и разбиение CUAD
-  regex_baseline.py  # фиксированные правила
-  llm_baseline.py    # один HTTP-запрос и проверка цитат
-  evaluation.py      # одинаковая оценка обоих методов
-  batch.py           # полный проход, контрольные точки и квоты
-  cli.py             # три команды: download-cuad / predict / evaluate
+  regex_baseline.py  # фиксированные правила (CUAD)
+  llm_baseline.py    # один HTTP-запрос и проверка цитат (CUAD)
+  evaluation.py      # одинаковая оценка обоих бейзлайнов
+  batch.py           # полный проход CUAD, контрольные точки и квоты
+  cli.py             # команды: download-cuad / predict / evaluate / analyze
+  pipeline/          # пайплайн анализа русскоязычных договоров (DOCX/PDF, RAG, риски, ГК РФ)
 tests/               # синтетические примеры и офлайн-проверка HTTP
 reports/             # сводка результатов и выбранные агрегированные метрики
 .agents/skills/      # общие навыки команды с лицензиями и источником
 ```
+
+## Анализ русскоязычного договора (DOCX / PDF)
+
+Пайплайн `src/legal_doc_analyzer/pipeline/` разбирает DOCX/PDF на пункты, строит
+гибридный индекс (BM25 + подключаемые эмбеддинги), извлекает 7 полей сводки,
+проверяет 3 типа рисков со ссылками на ГК РФ (включая многошаговое сравнение
+несимметричной неустойки) и отвечает на вопросы по документу с проверкой цитат:
+
+```bash
+uv run legal-docs analyze path/to/contract.docx --output runs/analysis.json --question "Какая неустойка для исполнителя?"
+```
+
+Настройки эмбеддингов (`EMBEDDING_BACKEND=lexical|api|local|auto`) и опционального
+OCR (`ENABLE_OCR=false`) задаются в `.env` (см. `.env.example`). Локальные
+эмбеддинги `multilingual-e5` и OCR устанавливаются отдельно:
+`uv sync --extra embeddings` / `uv sync --extra ocr`.
 
 ```bash
 uv run ruff check .
