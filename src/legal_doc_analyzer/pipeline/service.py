@@ -2,6 +2,7 @@
 
 import logging
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,7 +40,7 @@ class AnalyzedContract:
 
 
 class ContractAnalyzer:
-    """End-to-end deterministic Russian contract analysis pipeline."""
+    """Explicit workflow for Russian contract analysis with grounded LLM outputs."""
 
     def __init__(
         self,
@@ -73,12 +74,23 @@ class ContractAnalyzer:
             enable_ocr=ocr_flag,
         )
 
-    def analyze_document(self, document: ParsedDocument) -> AnalyzedContract:
+    def analyze_document(
+        self,
+        document: ParsedDocument,
+        *,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> AnalyzedContract:
         """Segment, index, extract summary fields, and detect risks."""
+        if not document.text.strip():
+            raise ValueError("No extractable text; scanned documents may require OCR")
+        progress = on_progress or (lambda stage: None)
+        progress("Выделение пунктов и построение индекса")
         clauses = segment_contract(document)
         LOGGER.info("Segmented %s into %d clauses", document.filename, len(clauses))
         index = ClauseIndex(clauses, embedder=self._embedder)
+        progress("Извлечение полей договора")
         summary = extract_summary(index, self._llm)
+        progress("Проверка рисковых условий")
         risks = analyze_risks(index, self._llm)
         warnings = list(document.warnings)
         for field in summary.fields.values():
@@ -93,10 +105,18 @@ class ContractAnalyzer:
         )
         return AnalyzedContract(result=result, index=index)
 
-    def analyze_bytes(self, data: bytes, filename: str) -> AnalyzedContract:
+    def analyze_bytes(
+        self,
+        data: bytes,
+        filename: str,
+        *,
+        on_progress: Callable[[str], None] | None = None,
+    ) -> AnalyzedContract:
         """Parse raw DOCX/PDF/text bytes and run full contract analysis."""
+        if on_progress:
+            on_progress("Чтение документа")
         document = parse_contract_bytes(data, filename, enable_ocr=self._enable_ocr)
-        return self.analyze_document(document)
+        return self.analyze_document(document, on_progress=on_progress)
 
     def analyze_file(self, path: Path) -> AnalyzedContract:
         """Read a contract file from disk and run full contract analysis."""

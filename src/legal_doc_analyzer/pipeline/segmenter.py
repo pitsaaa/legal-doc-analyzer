@@ -19,7 +19,7 @@ NUMBERED_SECTION_RE = re.compile(
     r"^(?P<num>\d{1,2})\.\s+(?P<title>[А-ЯЁA-Z][^\n]{2,120})$",
 )
 CLAUSE_RE = re.compile(
-    r"^(?:п\.?\s*)?(?P<num>\d{1,2}(?:\.\d{1,2}){1,3})\.?\s+(?P<body>.+)$",
+    r"^(?:п\.?\s*)?(?P<num>\d{1,2}(?:\.\d{1,2}){1,3})\.?(?:\s+(?P<body>.+))?$",
 )
 SINGLE_LEVEL_CLAUSE_RE = re.compile(
     r"^(?:п\.?\s*)?(?P<num>\d{1,2})\.\s+(?P<body>.+)$",

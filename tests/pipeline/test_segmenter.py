@@ -51,3 +51,15 @@ def test_segmenter_falls_back_to_paragraphs_without_numbering():
     assert [c.unique_id for c in clauses] == ["Абз.1", "Абз.2"]
     for clause in clauses:
         assert doc.text[clause.start : clause.end] == clause.text
+
+
+def test_clause_number_on_separate_pdf_line():
+    from legal_doc_analyzer.pipeline.parser import parse_contract_bytes
+
+    document = parse_contract_bytes(
+        "1. ПРЕДМЕТ\n1.1.\nПоставка оборудования.\n1.2.\nЦена 100 рублей.".encode(),
+        "contract.txt",
+    )
+    clauses = segment_contract(document)
+    assert [clause.clause_id for clause in clauses] == ["1.1", "1.2"]
+    assert all(document.text[c.start : c.end] == c.text for c in clauses)

@@ -292,3 +292,44 @@ def test_analyze_risks_runs_multistep_penalty_and_grounds_gk_rf():
     assert penalty_risk.penalty_comparison.asymmetric is True
     assert len(penalty_risk.citations) == 2
     assert "ст. 330 ГК РФ" in penalty_risk.legal_basis
+
+
+def test_unilateral_change_is_not_classified_as_unilateral_termination():
+    text = (
+        "1.1. Университет вправе изменять условия договора в одностороннем порядке.\n"
+        "1.2. При расторжении договора заказчик оплачивает полный месяц."
+    )
+    index = ClauseIndex(
+        segment_contract(parse_contract_bytes(text.encode(), "demo.txt"))
+    )
+    incorrect_response = {
+        "present": True,
+        "explanation": "Ошибочная классификация модели",
+        "citations": [
+            {
+                "clause_id": "1.1",
+                "quote": (
+                    "Университет вправе изменять условия договора "
+                    "в одностороннем порядке."
+                ),
+            },
+            {
+                "clause_id": "1.2",
+                "quote": ("При расторжении договора заказчик оплачивает полный месяц."),
+            },
+        ],
+    }
+
+    def dispatch(request):
+        messages = json.loads(request.content)["messages"]
+        if '"_PenaltyExtractionResponse"' in messages[0]["content"]:
+            return _mock_response({"parties": []})
+        if "unilateral_termination" in messages[1]["content"]:
+            return _mock_response(incorrect_response)
+        return _mock_response({"present": False})
+
+    client = StructuredLLMClient(
+        LLMConfig(api_key="test-key", model="test-model"),
+        transport=httpx.MockTransport(dispatch),
+    )
+    assert analyze_risks(index, client) == []

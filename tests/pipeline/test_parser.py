@@ -3,6 +3,8 @@
 import docx
 import fitz
 import pytest
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 from legal_doc_analyzer.pipeline.parser import parse_contract, parse_contract_bytes
 
@@ -67,3 +69,41 @@ def test_parse_empty_pdf_warns_about_ocr_without_crashing():
 def test_parse_unsupported_extension_raises():
     with pytest.raises(ValueError, match="Unsupported contract format"):
         parse_contract_bytes(b"data", "contract.rtf")
+
+
+def test_docx_automatic_multilevel_numbering_and_restart(tmp_path):
+    document = docx.Document()
+    root = document.part.numbering_part.element
+    abstract = OxmlElement("w:abstractNum")
+    abstract.set(qn("w:abstractNumId"), "99")
+    for depth, template in [(0, "%1."), (1, "%1.%2.")]:
+        level = OxmlElement("w:lvl")
+        level.set(qn("w:ilvl"), str(depth))
+        for tag, value in [
+            ("start", "1"),
+            ("numFmt", "decimal"),
+            ("lvlText", template),
+        ]:
+            item = OxmlElement(f"w:{tag}")
+            item.set(qn("w:val"), value)
+            level.append(item)
+        abstract.append(level)
+    root.append(abstract)
+    num = root.add_num(99)
+    for depth, text in [
+        (0, "ПРЕДМЕТ ДОГОВОРА"),
+        (1, "Поставка оборудования."),
+        (1, "Доставка по адресу заказчика."),
+        (0, "ЦЕНА ДОГОВОРА"),
+        (1, "Стоимость 100 рублей."),
+    ]:
+        paragraph = document.add_paragraph(text)
+        num_pr = paragraph._p.get_or_add_pPr().get_or_add_numPr()
+        num_pr.get_or_add_numId().val = num.numId
+        num_pr.get_or_add_ilvl().val = depth
+    path = tmp_path / "numbered.docx"
+    document.save(path)
+    parsed = parse_contract(path)
+    assert "1.1. Поставка оборудования." in parsed.text
+    assert "1.2. Доставка по адресу заказчика." in parsed.text
+    assert "2.1. Стоимость 100 рублей." in parsed.text

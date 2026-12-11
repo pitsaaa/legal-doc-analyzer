@@ -14,6 +14,7 @@ from docx.oxml.text.paragraph import CT_P
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
+from legal_doc_analyzer.pipeline.docx_numbering import DocxNumbering
 from legal_doc_analyzer.pipeline.models import ParsedDocument
 from legal_doc_analyzer.schema import text_hash
 
@@ -48,13 +49,17 @@ def _format_table(table: Table) -> str:
     return "\n".join(rows)
 
 
-def _iter_docx_blocks(document: DocxDocument) -> list[str]:
+def _iter_docx_blocks(document: DocxDocument, numbering: DocxNumbering) -> list[str]:
     blocks: list[str] = []
     body = document.element.body
     for child in body.iterchildren():
         if isinstance(child, CT_P):
-            text = _normalize_line(Paragraph(child, document).text)
+            paragraph = Paragraph(child, document)
+            text = _normalize_line(paragraph.text)
+            label = numbering.label(paragraph)
             if text:
+                if label and not text.startswith(label + " "):
+                    text = f"{label} {text}"
                 blocks.append(text)
         elif isinstance(child, CT_Tbl):
             rendered = _format_table(Table(child, document))
@@ -65,9 +70,12 @@ def _iter_docx_blocks(document: DocxDocument) -> list[str]:
 
 def _parse_docx(data: bytes, filename: str) -> ParsedDocument:
     document = docx.Document(io.BytesIO(data))
-    blocks = _iter_docx_blocks(document)
+    numbering = DocxNumbering(document)
+    blocks = _iter_docx_blocks(document, numbering)
     text = _normalize_text("\n\n".join(blocks))
     warnings: list[str] = []
+    if numbering.unsupported:
+        warnings.append("Some non-decimal DOCX list labels could not be reconstructed")
     if not text:
         warnings.append("DOCX document contains no extractable text")
     return ParsedDocument(

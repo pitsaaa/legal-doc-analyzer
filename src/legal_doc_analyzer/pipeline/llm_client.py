@@ -1,7 +1,9 @@
 """Structured OpenAI-compatible LLM client and verbatim quote grounding."""
 
 import json
+import logging
 import re
+import time
 from typing import TypeVar
 
 import httpx
@@ -19,6 +21,7 @@ __all__ = [
 
 T = TypeVar("T", bound=BaseModel)
 CODE_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
+LOGGER = logging.getLogger(__name__)
 
 
 class _Message(BaseModel):
@@ -32,6 +35,7 @@ class _Choice(BaseModel):
 
 class _Completion(BaseModel):
     choices: list[_Choice] = Field(min_length=1)
+    usage: dict[str, object] | None = None
 
 
 def _strip_code_fence(raw: str) -> str:
@@ -79,6 +83,8 @@ class StructuredLLMClient:
             "max_tokens": self.config.max_tokens,
             "temperature": 0,
         }
+        started = time.monotonic()
+        LOGGER.info("LLM stage=%s started", response_model.__name__)
         with httpx.Client(
             timeout=self.config.timeout_seconds,
             transport=self._transport,
@@ -90,11 +96,22 @@ class StructuredLLMClient:
                 json=body,
             )
         if response.is_error:
+            LOGGER.warning(
+                "LLM stage=%s HTTP=%d", response_model.__name__, response.status_code
+            )
             raise ValueError(f"LLM HTTP {response.status_code}")
         if response.status_code != 200:
             raise ValueError(f"Unexpected LLM HTTP {response.status_code}")
         try:
             completion = _Completion.model_validate_json(response.content)
+            usage = completion.usage or {}
+            LOGGER.info(
+                "LLM stage=%s elapsed=%.1fs prompt_tokens=%s completion_tokens=%s",
+                response_model.__name__,
+                time.monotonic() - started,
+                usage.get("prompt_tokens"),
+                usage.get("completion_tokens"),
+            )
             choice = completion.choices[0]
             if choice.finish_reason != "stop":
                 raise ValueError(
@@ -105,7 +122,8 @@ class StructuredLLMClient:
                 raise ValueError("LLM returned empty content")
             return response_model.model_validate_json(_strip_code_fence(content))
         except (KeyError, IndexError, TypeError, ValueError) as exc:
-            raise ValueError(f"Invalid structured LLM response: {exc}") from exc
+            # Validation errors may include source text and raw model output.
+            raise ValueError("Invalid structured LLM response") from exc
 
 
 def format_clauses_context(clauses: list[Clause]) -> str:

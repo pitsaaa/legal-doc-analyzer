@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "annotation_status": "draft",
+  "annotation_note": "Черновая разметка подготовлена AI-агентом по текстам источников до запуска оценки и требует проверки человеком. Это публичные незаполненные типовые формы, а не подписанные договоры. Для полей проверяется наличие информации и подтверждающий пункт, а не заполненность шаблона или юридическая правильность. Различные базы расчета неустоек в поставке требуют отдельного решения разметчика: null исключён из оценки. Положительных примеров автопролонгации пока нет. Набор является пилотным dev-набором, не независимым test.",
+  "cases": [
+    {
+      "document_id": "hse-equipment-lease",
+      "source_page": "https://legal.hse.ru/kontract/",
+      "url": "https://legal.hse.ru/data/2021/08/24/1412032731/Договор аренды оборудования (1).docx",
+      "file": "hse-equipment-lease.docx",
+      "file_sha256": "116675aad936ebdf3d848b956e532debb2f9fe8dc21c7cbdf2a24c0eb050d13f",
+      "text_sha256": "9f737b01f475c549326015f7000a606970babd72e0a8a2e8500ede038003068c",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Арендодатель»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "движимое имущество согласно Перечню оборудования"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Общая цена Договора составляет () рублей копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "действует до полного исполнения Сторонами своих обязательств по Договору"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.4",
+              "quote": "0,5 (ноль целых пять десятых) %"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.2",
+              "quote": "по решению Арендатора об одностороннем отказе от Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "price-change",
+          "question": "Вправе ли арендодатель в одностороннем порядке увеличить цену?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.3",
+              "quote": "Арендодатель не вправе в одностороннем порядке увеличивать общую цену Договора"
+            }
+          ],
+          "answer_contains": [
+            "не вправе"
+          ]
+        },
+        {
+          "question_id": "start",
+          "question": "Когда договор вступает в силу?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "Договор вступает в силу с даты его подписания Сторонами"
+            }
+          ],
+          "answer_contains": [
+            "подписания"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная общая цена договора в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "hse-supply",
+      "source_page": "https://nnov.hse.ru/deplaw/zakazchik",
+      "url": "https://nnov.hse.ru/data/2021/08/31/1417088130/Договор поставки.docx",
+      "file": "hse-supply.docx",
+      "file_sha256": "e04a3a504eb88ee090190b884c88b42e8fbd5f20a6fab0eb7c4875f00f78e859",
+      "text_sha256": "7551045694b477941da0975932b98ca181bedd1a440bccf7000d6abc8c99785c",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Поставщик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Поставщик обязуется передать в собственность Заказчика"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Общая цена Договора в соответствии со Спецификацией составляет () рублей копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.1",
+              "quote": "действует до исполнения Сторонами обязательств по Договору в полном объеме"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "0,1 % (ноль целых одна десятая процента)"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.5",
+              "quote": "одностороннего отказа Заказчика от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ],
+          "answer_contains": [
+            "Нижегородской",
+            "области"
+          ]
+        },
+        {
+          "question_id": "penalty",
+          "question": "Какая ежедневная неустойка за нарушение срока поставки?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "0,1 % (ноль целых одна десятая процента)"
+            }
+          ],
+          "answer_contains": [
+            "0,1"
+          ]
+        },
+        {
+          "question_id": "start",
+          "question": "Когда договор вступает в силу?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.1",
+              "quote": "Договор вступает в силу с даты его подписания Сторонами"
+            }
+          ],
+          "answer_contains": [
+            "подписания"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная общая цена договора в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "spbstu-parking",
+      "source_page": "https://www.spbstu.ru/upload/administration-catalogue/contract-service/legal_entities_agreement_appendix-26.pdf",
+      "url": "https://www.spbstu.ru/upload/administration-catalogue/contract-service/legal_entities_agreement_appendix-26.pdf",
+      "file": "spbstu-parking.pdf",
+      "file_sha256": "42fe2164e4f6454af8e28a3af8254bd2a618064e04cdc23f87de75edbed7b75b",
+      "text_sha256": "87e4a7222725af6db5478e594f662223c91d3aa526a0c238c37a5ab4c98f053b",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Заказчик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по организации и эксплуатации автопарковки транспортных средств"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Стоимость Услуг устанавливается в соответствии с Правилами"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Договор заключается Сторонами на срок, установленный Правилами"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.4",
+              "quote": "ответственность Сторон изложены в Правилах"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.6",
+              "quote": "Заказчик оплачивает Услуги за полные календарные месяцы"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражный суд Санкт-Петербурга и Ленинградской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражный суд Санкт-Петербурга и Ленинградской области"
+            }
+          ],
+          "answer_contains": [
+            "Санкт",
+            "Петербурга",
+            "Ленинградской",
+            "области"
+          ]
+        },
+        {
+          "question_id": "subject",
+          "question": "Какие услуги оказывает университет по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по организации и эксплуатации автопарковки транспортных средств"
+            }
+          ],
+          "answer_contains": [
+            "автопарковки"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная стоимость услуг в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        },
+        {
+          "question_id": "renewal",
+          "question": "На сколько месяцев автоматически продлевается договор?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    }
+  ]
+}

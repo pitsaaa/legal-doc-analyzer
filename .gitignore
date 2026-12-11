@@ -13,13 +13,18 @@ build/
 .env
 .env.*
 !.env.example
-/data/cuad/
+/data/*
+!/data/README.md
+!/data/ru-pilot.json
 /runs/
 
 # Only reviewed aggregate experiment snapshots belong in the repository.
 /reports/*
 !/reports/README.md
 !/reports/baselines-2026-11-23.md
+!/reports/checkpoints/
+/reports/checkpoints/*
+!/reports/checkpoints/checkpoint-2-2026-12-11.md
 !/reports/regex-train.json
 !/reports/regex-dev.json
 !/reports/regex-test.json

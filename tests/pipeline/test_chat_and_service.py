@@ -4,6 +4,7 @@ import json
 
 import docx
 import httpx
+import pytest
 
 from legal_doc_analyzer.cli import main
 from legal_doc_analyzer.llm_baseline import LLMConfig
@@ -62,6 +63,20 @@ def test_chat_rejects_ungrounded_hallucination_as_not_found():
     assert answer.found is False
     assert answer.answer == NOT_FOUND_MESSAGE
     assert any("rejected" in warning for warning in answer.warnings)
+
+
+def test_empty_document_fails_before_any_llm_request():
+    def unexpected_request(request):
+        raise AssertionError("Empty documents must never reach the provider")
+
+    analyzer = ContractAnalyzer(
+        StructuredLLMClient(
+            LLMConfig(api_key="test-key", model="test-model"),
+            transport=httpx.MockTransport(unexpected_request),
+        )
+    )
+    with pytest.raises(ValueError, match="No extractable text"):
+        analyzer.analyze_bytes(b"", "empty.txt")
 
 
 def test_end_to_end_analyzer_and_cli_analyze(tmp_path, monkeypatch):
