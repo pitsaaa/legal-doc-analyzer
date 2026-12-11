@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from legal_doc_analyzer.dataset import CUAD_REVISION, download_cuad, load_contracts
 from legal_doc_analyzer.evaluation import evaluate
 from legal_doc_analyzer.llm_baseline import PROMPT_SHA256, LLMConfig, predict_llm
+from legal_doc_analyzer.pipeline.service import ContractAnalyzer
 from legal_doc_analyzer.regex_baseline import predict_regex
 from legal_doc_analyzer.schema import Prediction, empty_fields, text_hash
 
@@ -44,6 +45,17 @@ def _parser() -> argparse.ArgumentParser:
             command.add_argument("--backend", choices=["regex", "llm"], required=True)
         else:
             command.add_argument("--predictions", type=Path, required=True)
+    analyze = commands.add_parser(
+        "analyze", help="Analyze a DOCX/PDF contract (summary, risks, optional Q&A)"
+    )
+    analyze.add_argument("input", type=Path, help="Path to a .docx, .pdf, or .txt file")
+    analyze.add_argument("--output", type=Path, required=True)
+    analyze.add_argument("--question", help="Optional RAG question to ask the contract")
+    analyze.add_argument(
+        "--enable-ocr",
+        action="store_true",
+        help="Enable optional Tesseract OCR fallback for scanned PDFs",
+    )
     return parser
 
 
@@ -103,6 +115,26 @@ def _evaluate(args: argparse.Namespace) -> None:
     print(json.dumps(report["overall"], indent=2))
 
 
+def _analyze(args: argparse.Namespace) -> None:
+    analyzer = ContractAnalyzer.from_environment(enable_ocr=args.enable_ocr or None)
+    analyzed = analyzer.analyze_file(args.input)
+    payload: dict[str, object] = analyzed.result.model_dump()
+    if args.question:
+        payload["chat_answer"] = analyzer.ask(args.question, analyzed).model_dump()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    rendered = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    args.output.write_text(rendered, encoding="utf-8")
+    summary_brief = {
+        "filename": analyzed.result.document.filename,
+        "clauses": len(analyzed.result.clauses),
+        "found_fields": sum(
+            field.found for field in analyzed.result.summary.fields.values()
+        ),
+        "risks": [risk.risk_type for risk in analyzed.result.risks],
+    }
+    print(json.dumps(summary_brief, indent=2, ensure_ascii=False))
+
+
 def main() -> int:
     """Run the minimal command-line workflow with concise error reporting."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
@@ -113,8 +145,10 @@ def main() -> int:
             download_cuad(args.data_dir)
         elif args.command == "predict":
             return _predict(args)
-        else:
+        elif args.command == "evaluate":
             _evaluate(args)
+        else:
+            _analyze(args)
     except (OSError, ValueError, httpx.HTTPError) as exc:
         message = (
             str(exc) if not isinstance(exc, httpx.HTTPError) else type(exc).__name__
