@@ -57,4 +57,3 @@ def test_committed_synthetic_manifest_covers_all_risks_and_passes_prepare_check(
     summary = check_data(manifest, data_dir)
     assert summary["questions"] == 25
     assert len(summary["documents"]) == 5
-
