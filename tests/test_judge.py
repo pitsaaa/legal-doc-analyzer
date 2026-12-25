@@ -255,3 +255,34 @@ def test_validation_cli_judge_protects_existing_output(sample_case, monkeypatch)
     assert saved["overall"]["pass_rate"] == 1.0
     # Second run refuses to overwrite an existing paid judge output.
     assert validation_main() == 1
+
+
+def test_wait_for_quota_polls_until_window_resets(monkeypatch):
+    from legal_doc_analyzer import validation
+
+    responses = iter(
+        [
+            {
+                "daily_capacity": {"exhausted": False},
+                "decision": {"can_request": False},
+                "chat": {"session": {"remaining": 0}, "week": {"remaining": 100}},
+            },
+            {
+                "daily_capacity": {"exhausted": False},
+                "decision": {"can_request": True},
+                "chat": {"session": {"remaining": 40}, "week": {"remaining": 100}},
+            },
+        ]
+    )
+    sleeps: list[float] = []
+    monkeypatch.setattr(validation, "_fetch_limits", lambda config: next(responses))
+    monkeypatch.setattr(
+        validation.time, "sleep", lambda seconds: sleeps.append(seconds)
+    )
+
+    validation._wait_for_quota(
+        LLMConfig(api_key="test-key", model="test-model"),
+        min_remaining=16,
+        poll_seconds=5.0,
+    )
+    assert sleeps == [5.0]

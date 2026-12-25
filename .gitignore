@@ -17,6 +17,8 @@ build/
 !/data/README.md
 !/data/ru-pilot.json
 !/data/ru-synthetic.json
+!/data/ru-dev-15.json
+!/data/ru-test-35.json
 /runs/
 
 # Only reviewed aggregate experiment snapshots belong in the repository.

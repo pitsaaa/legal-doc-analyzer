@@ -19,6 +19,7 @@ from legal_doc_analyzer.judge import (
     evaluate_with_judge,
     judge_config_from_environment,
 )
+from legal_doc_analyzer.llm_baseline import LLMConfig
 from legal_doc_analyzer.pipeline.llm_client import (
     StructuredLLMClient,
     ground_quote_in_clause,
@@ -97,8 +98,8 @@ class PilotCase(BaseModel):
             ".pdf",
         }:
             raise ValueError("Expected a plain DOCX/PDF filename")
-        if not self.url.startswith(("https://", "synthetic://")):
-            raise ValueError("Use HTTPS or synthetic:// sources")
+        if not self.url.startswith(("https://", "synthetic://", "local://")):
+            raise ValueError("Use HTTPS, synthetic://, or local:// sources")
         ids = [q.question_id for q in self.questions]
         if len(set(ids)) != len(ids):
             raise ValueError("Question IDs must be unique within a document")
@@ -142,6 +143,10 @@ def _download(manifest: PilotManifest, data_dir: Path) -> None:
             if target.exists():
                 _verified_path(case, data_dir)
                 continue
+            if case.url.startswith("local://"):
+                raise ValueError(
+                    f"Local source missing: {target} (obtain from {case.source_page})"
+                )
             if case.url.startswith("synthetic://"):
                 payload = generate_synthetic_docx(case.document_id, target)
                 if hashlib.sha256(payload).hexdigest() != case.file_sha256:
@@ -375,6 +380,56 @@ def _checkpoint(path: Path, record: dict[str, object]) -> None:
     temporary.replace(path)
 
 
+def _fetch_limits(config: LLMConfig) -> dict[str, object] | None:
+    with httpx.Client(timeout=20) as client:
+        response = client.get(
+            config.base_url.rstrip("/") + "/limits",
+            headers={"Authorization": f"Bearer {config.api_key}"},
+        )
+    if response.status_code == 404:
+        return None
+    response.raise_for_status()
+    payload = response.json()
+    return payload if isinstance(payload, dict) else None
+
+
+def _wait_for_quota(
+    config: LLMConfig, *, min_remaining: int = 16, poll_seconds: float = 30.0
+) -> None:
+    """Wait for NeuralDeep session quota before starting the next document."""
+    while True:
+        limits = _fetch_limits(config)
+        if limits is None:
+            return
+        daily = limits.get("daily_capacity")
+        if isinstance(daily, dict) and daily.get("exhausted"):
+            raise ValueError("Provider daily quota exhausted; resume later")
+        decision = limits.get("decision")
+        can_request = (
+            bool(decision.get("can_request")) if isinstance(decision, dict) else True
+        )
+        chat = limits.get("chat")
+        remaining = min_remaining
+        if isinstance(chat, dict):
+            values = [
+                int(window["remaining"])
+                for key in ("session", "week")
+                if isinstance(window := chat.get(key), dict)
+                and isinstance(window.get("remaining"), int)
+            ]
+            if values:
+                remaining = min(values)
+        if can_request and remaining >= min_remaining:
+            return
+        LOGGER.info(
+            "Quota low (remaining=%s, can_request=%s); waiting %.0fs...",
+            remaining,
+            can_request,
+            poll_seconds,
+        )
+        time.sleep(poll_seconds)
+
+
 def _run(args: argparse.Namespace, manifest: PilotManifest) -> int:
     cases = [
         c
@@ -392,13 +447,26 @@ def _run(args: argparse.Namespace, manifest: PilotManifest) -> int:
     check_data(
         PilotManifest(**{**manifest.model_dump(), "cases": cases}), args.data_dir
     )
+    existing_ids: set[str] = set()
+    if args.resume and args.output.exists():
+        for line in args.output.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                existing_ids.add(str(json.loads(line)["document_id"]))
+        cases = [case for case in cases if case.document_id not in existing_ids]
+        if not cases:
+            LOGGER.info("All selected documents are already present in %s", args.output)
+            return 0
+    config = LLMConfig.from_environment() if args.wait_quota else None
     analyzer = ContractAnalyzer.from_environment()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     checkpoints = args.output.with_suffix(".checkpoints")
     failed = False
-    with args.output.open("x", encoding="utf-8") as handle:
+    mode = "a" if args.resume and args.output.exists() else "x"
+    with args.output.open(mode, encoding="utf-8") as handle:
         checkpoints.mkdir(exist_ok=True)
         for case in cases:
+            if config is not None:
+                _wait_for_quota(config, min_remaining=16)
             started = time.monotonic()
             record: dict[str, object] = {
                 "document_id": case.document_id,
@@ -462,6 +530,16 @@ def main() -> int:
     run.add_argument("--document-id")
     run.add_argument("--question-id")
     run.add_argument("--no-questions", action="store_true")
+    run.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip document IDs already written to --output",
+    )
+    run.add_argument(
+        "--wait-quota",
+        action="store_true",
+        help="Check /limits before each document and wait for quota reset",
+    )
     run.add_argument("--output", type=Path, required=True)
     evaluate = commands.add_parser("score", help="Score saved outputs without an API")
     evaluate.add_argument("--predictions", type=Path, required=True)
@@ -481,6 +559,11 @@ def main() -> int:
         "--targets",
         default="chat,summary_field,risk",
         help="Comma-separated target types: chat, summary_field, risk",
+    )
+    judge_cmd.add_argument(
+        "--wait-quota",
+        action="store_true",
+        help="Check /limits before each document and wait for quota reset",
     )
     judge_cmd.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -537,7 +620,13 @@ def main() -> int:
             ]
             args.output.parent.mkdir(parents=True, exist_ok=True)
             with args.output.open("x", encoding="utf-8") as handle:
-                judge_client = StructuredLLMClient(judge_config_from_environment())
+                judge_config = judge_config_from_environment()
+                judge_client = StructuredLLMClient(judge_config)
+                before_doc = (
+                    (lambda: _wait_for_quota(judge_config, min_remaining=18))
+                    if args.wait_quota
+                    else None
+                )
                 report = evaluate_with_judge(
                     manifest,
                     records,
@@ -545,6 +634,7 @@ def main() -> int:
                     judge_client,
                     targets=selected_targets,
                     checkpoint_dir=args.output.with_suffix(".checkpoints"),
+                    before_document=before_doc,
                 )
                 handle.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
             print(json.dumps(report["overall"], ensure_ascii=False, indent=2))

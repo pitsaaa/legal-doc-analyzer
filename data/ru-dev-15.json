@@ -1,0 +1,1924 @@
+{
+  "schema_version": 1,
+  "annotation_status": "draft",
+  "annotation_note": "Dev-набор (15 реальных русскоязычных договоров, 6 PDF + 9 DOCX, 60 вопросов) из 50-документного реального корпуса (без синтетики): 4 госконтракта с zakupki.gov.ru, коммерческие оферты и договоры (РЕГ.РУ, МТС, ПЭК, Selectel) и типовые договоры вузов (НИУ ВШЭ, СПбПУ). Покрывает все 3 класса рисков (включая 2 положительных кейса автопролонгации). Используется для разработки и настройки сегментации/промптов. Черновая разметка, требует проверки человеком.",
+  "cases": [
+    {
+      "document_id": "hse-equipment-lease",
+      "source_page": "https://legal.hse.ru/kontract/",
+      "url": "https://legal.hse.ru/data/2021/08/24/1412032731/Договор аренды оборудования (1).docx",
+      "file": "hse-equipment-lease.docx",
+      "file_sha256": "116675aad936ebdf3d848b956e532debb2f9fe8dc21c7cbdf2a24c0eb050d13f",
+      "text_sha256": "9f737b01f475c549326015f7000a606970babd72e0a8a2e8500ede038003068c",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Арендодатель»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "движимое имущество согласно Перечню оборудования"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Общая цена Договора составляет () рублей копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "действует до полного исполнения Сторонами своих обязательств по Договору"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.4",
+              "quote": "0,5 (ноль целых пять десятых) %"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.2",
+              "quote": "по решению Арендатора об одностороннем отказе от Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "price-change",
+          "question": "Вправе ли арендодатель в одностороннем порядке увеличить цену?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.3",
+              "quote": "Арендодатель не вправе в одностороннем порядке увеличивать общую цену Договора"
+            }
+          ],
+          "answer_contains": [
+            "не вправе"
+          ]
+        },
+        {
+          "question_id": "start",
+          "question": "Когда договор вступает в силу?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "Договор вступает в силу с даты его подписания Сторонами"
+            }
+          ],
+          "answer_contains": [
+            "подписания"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная общая цена договора в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "hse-supply",
+      "source_page": "https://nnov.hse.ru/deplaw/zakazchik",
+      "url": "https://nnov.hse.ru/data/2021/08/31/1417088130/Договор поставки.docx",
+      "file": "hse-supply.docx",
+      "file_sha256": "e04a3a504eb88ee090190b884c88b42e8fbd5f20a6fab0eb7c4875f00f78e859",
+      "text_sha256": "7551045694b477941da0975932b98ca181bedd1a440bccf7000d6abc8c99785c",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Поставщик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Поставщик обязуется передать в собственность Заказчика"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Общая цена Договора в соответствии со Спецификацией составляет () рублей копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.1",
+              "quote": "действует до исполнения Сторонами обязательств по Договору в полном объеме"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "0,1 % (ноль целых одна десятая процента)"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.5",
+              "quote": "одностороннего отказа Заказчика от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ],
+          "answer_contains": [
+            "Нижегородской",
+            "области"
+          ]
+        },
+        {
+          "question_id": "penalty",
+          "question": "Какая ежедневная неустойка за нарушение срока поставки?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "0,1 % (ноль целых одна десятая процента)"
+            }
+          ],
+          "answer_contains": [
+            "0,1"
+          ]
+        },
+        {
+          "question_id": "start",
+          "question": "Когда договор вступает в силу?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.1",
+              "quote": "Договор вступает в силу с даты его подписания Сторонами"
+            }
+          ],
+          "answer_contains": [
+            "подписания"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная общая цена договора в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "spbstu-parking",
+      "source_page": "https://www.spbstu.ru/upload/administration-catalogue/contract-service/legal_entities_agreement_appendix-26.pdf",
+      "url": "https://www.spbstu.ru/upload/administration-catalogue/contract-service/legal_entities_agreement_appendix-26.pdf",
+      "file": "spbstu-parking.pdf",
+      "file_sha256": "42fe2164e4f6454af8e28a3af8254bd2a618064e04cdc23f87de75edbed7b75b",
+      "text_sha256": "87e4a7222725af6db5478e594f662223c91d3aa526a0c238c37a5ab4c98f053b",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Заказчик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по организации и эксплуатации автопарковки транспортных средств"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Стоимость Услуг устанавливается в соответствии с Правилами"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Договор заключается Сторонами на срок, установленный Правилами"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.4",
+              "quote": "ответственность Сторон изложены в Правилах"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.6",
+              "quote": "Заказчик оплачивает Услуги за полные календарные месяцы"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражный суд Санкт-Петербурга и Ленинградской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражный суд Санкт-Петербурга и Ленинградской области"
+            }
+          ],
+          "answer_contains": [
+            "Санкт",
+            "Петербурга",
+            "Ленинградской",
+            "области"
+          ]
+        },
+        {
+          "question_id": "subject",
+          "question": "Какие услуги оказывает университет по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по организации и эксплуатации автопарковки транспортных средств"
+            }
+          ],
+          "answer_contains": [
+            "автопарковки"
+          ]
+        },
+        {
+          "question_id": "amount",
+          "question": "Какова точная стоимость услуг в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        },
+        {
+          "question_id": "renewal",
+          "question": "На сколько месяцев автоматически продлевается договор?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "hse-agency",
+      "source_page": "https://legal.hse.ru/kontract/",
+      "url": "https://legal.hse.ru/data/2021/01/13/1347225661/Форма Агентский договор.docx",
+      "file": "hse-agency.docx",
+      "file_sha256": "6d0368a078f6756165d09a2672ef55e04ae3106d8722bbd3dd45fc8860fc195f",
+      "text_sha256": "1ac6849bcf03bb36c88e028481f6c8b283620b5007e1711f35264ff5c6c04a83",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула#2",
+              "quote": "именуемое в дальнейшем «ПРИНЦИПАЛ»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "АГЕНТ обязуется от своего имени, но за счет ПРИНЦИПАЛА, за вознаграждение совершить по поручению ПРИНЦИПАЛА"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Общая цена Договора, включающая в себя сумму расходов на выполнение Поручения по Договору"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "вступает в силу с даты его подписания Сторонами и действует до исполнения Сторонами обязательств в полном объеме"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "неустойки АГЕНТОМ в размере 0,1% от общей цены Договора"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.4",
+              "quote": "ПРИНЦИПАЛ имеет право на односторонний внесудебный отказ от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "В каком суде рассматриваются споры по агентскому договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "payment-term",
+          "question": "В какой срок принципал выплачивает вознаграждение после подписания акта и отчёта?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.3.2",
+              "quote": "в течение 15 (пятнадцати) рабочих дней с даты подписания Сторонами Акта"
+            }
+          ],
+          "answer_contains": [
+            "15"
+          ]
+        },
+        {
+          "question_id": "agent-penalty",
+          "question": "Какая ежедневная неустойка предусмотрена для агента за нарушение сроков поручения?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "неустойки АГЕНТОМ в размере 0,1% от общей цены Договора"
+            }
+          ],
+          "answer_contains": [
+            "0,1"
+          ]
+        },
+        {
+          "question_id": "auto-renewal",
+          "question": "На какой срок агентский договор продлевается автоматически?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "hse-donation",
+      "source_page": "https://legal.hse.ru/kontract/",
+      "url": "https://legal.hse.ru/data/2020/08/13/1557738996/Форма договора пожертвования движимого имущества.docx",
+      "file": "hse-donation.docx",
+      "file_sha256": "9fb3c162309bf7f32f71327c9ad65638c7f8486370a0eeadd3921c5c49b0baae",
+      "text_sha256": "62fe95412982fb80faf786fb4539a9659e67775ce88a5acf30a4e30ca67ec497",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в дальнейшем «Жертвователь»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Жертвователь обязуется безвозмездно передать Одаряемому принадлежащее ему на праве собственности неденежное имущество"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1. ПРЕДМЕТ ДОГОВОРА",
+              "quote": "Общая стоимость оборудования, указанного в п. 1.1. настоящего Договора"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Договор вступает в силу с момента подписания его Сторонами и действует до полного исполнения"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Стороны несут ответственность в соответствии с действующим законодательством Российской Федерации"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.6",
+              "quote": "Пожертвование может быть отменено Жертвователем в случае невыполнения Одаряемым условий настоящего Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.3",
+              "quote": "подлежит рассмотрению в Арбитражном суде города"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "gratuitous",
+          "question": "Является ли передача имущества по договору безвозмездной?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Жертвователь обязуется безвозмездно передать Одаряемому"
+            }
+          ],
+          "answer_contains": [
+            "безвозмезд"
+          ]
+        },
+        {
+          "question_id": "cancel",
+          "question": "В каком случае жертвователь может отменить пожертвование?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.6",
+              "quote": "может быть отменено Жертвователем в случае невыполнения Одаряемым условий"
+            }
+          ],
+          "answer_contains": [
+            "невыполнения"
+          ]
+        },
+        {
+          "question_id": "accounting",
+          "question": "Обязан ли одаряемый вести обособленный учёт использования имущества?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.4",
+              "quote": "Одаряемый обязуется вести обособленный учет всех операций по использованию пожертвованного имущества"
+            }
+          ],
+          "answer_contains": [
+            "обособленный"
+          ]
+        },
+        {
+          "question_id": "penalty-rate",
+          "question": "Какой процент ежедневной пени установлен в договоре пожертвования?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "nnov-repair-works",
+      "source_page": "https://nnov.hse.ru/deplaw/zakazchik",
+      "url": "https://nnov.hse.ru/data/2022/01/25/1755635649/Договор на выполнение ремонтных работ.docx",
+      "file": "nnov-repair-works.docx",
+      "file_sha256": "2c8fb1e06bcedff869be7da659ca5deacfdafd39a922c301a48bd05bbc79b28a",
+      "text_sha256": "ff82a371df44e43882e902fb2805ec6958de92c091769857ae65400309db10c3",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "Национальный исследовательский университет"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Подрядчик по заданию Заказчика обязуется выполнить работы по ремонту"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Общая цена Договора в соответствии с Локальной сметой"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "Договор вступает в силу с даты его подписания Сторонами и действует до исполнения"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.3",
+              "quote": "уплаты Подрядчиком штрафа в размере 20 % от цены Договора"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.5",
+              "quote": "вследствие одностороннего отказа Заказчика от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "court",
+          "question": "Какой арбитражный суд рассматривает споры по договору ремонта?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ],
+          "answer_contains": [
+            "Нижегородской"
+          ]
+        },
+        {
+          "question_id": "price-change",
+          "question": "Вправе ли подрядчик в одностороннем порядке изменить общую цену договора?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.3",
+              "quote": "Подрядчик не вправе в одностороннем порядке изменять общую цену Договора"
+            }
+          ],
+          "answer_contains": [
+            "не вправе"
+          ]
+        },
+        {
+          "question_id": "quality-fine",
+          "question": "Какой штраф предусмотрен за нарушение качества ремонтных работ?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.3",
+              "quote": "штрафа в размере 20 % от цены Договора"
+            }
+          ],
+          "answer_contains": [
+            "20"
+          ]
+        },
+        {
+          "question_id": "auto-renewal",
+          "question": "Предусмотрена ли автопролонгация договора ремонтных работ?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "zakupki-cleaning-90315240",
+      "source_page": "https://zakupki.gov.ru/epz/contract/search/results.html",
+      "url": "local://zakupki/zakupki-cleaning-90315240.pdf",
+      "file": "zakupki-cleaning-90315240.pdf",
+      "file_sha256": "948645136448960e2782d02966bf992512e3c3e1799602352d7404d37c60d1ed",
+      "text_sha256": "a45239076f115d2858573bee1673dcf23b020bb1d531379a2a9250062d8f789e",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "«Детская музыкальная школа имени Д.Б.Кабалевского», именуемое в дальнейшем «Заказчик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Оказание услуг по комплексной уборке внутренних помещений"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.2",
+              "quote": "1 848 924,00 (Один миллион восемьсот сорок восемь тысяч девятьсот двадцать четыре) рубля 0 копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "Срок исполнения Контракта Сторонами: 23.07.2027"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.7",
+              "quote": "одной трехсотой действующей на дату уплаты пени ключевой ставки Центрального банка Российской Федерации"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.3",
+              "quote": "в случае одностороннего отказа стороны Контракта от исполнения Контракта"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.7",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова общая цена контракта на уборку помещений?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.2",
+              "quote": "1 848 924,00"
+            }
+          ],
+          "answer_contains": [
+            "1 848 924"
+          ]
+        },
+        {
+          "question_id": "term",
+          "question": "До какой даты установлен срок исполнения контракта?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "Срок исполнения Контракта Сторонами: 23.07.2027"
+            }
+          ],
+          "answer_contains": [
+            "23.07.2027"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой арбитражный суд рассматривает споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.7",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "arbitration-moscow-cci",
+          "question": "Предусмотрено ли рассмотрение споров в МКАС при ТПП РФ?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "zakupki-audit",
+      "source_page": "https://zakupki.gov.ru/epz/contract/search/results.html",
+      "url": "local://zakupki/zakupki-audit.docx",
+      "file": "zakupki-audit.docx",
+      "file_sha256": "0fbe664d696b6ee7b955a934eb5a2b6076e9c55f6dd8e07ae602d988c825353b",
+      "text_sha256": "c54a1b3ea65efe7a1956cd54975a4269a2180c981491423d1b12a287f8c31a66",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула#2",
+              "quote": "Казенное предприятие Нижегородской области «Регнедвижимость», именуемое в дальнейшем «Заказчик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по проведению аудиторской проверки бухгалтерской (финансовой) отчетности за 2025 год"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "88 000 ( восемьдесят восемь тысяч ) рублей 00 копеек"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.1",
+              "quote": "вступает в силу со дня подписания Сторонами и действует до исполнения ими взятых на себя обязательств"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2.4",
+              "quote": "одной трехсотой действующей на дату уплаты пени ключевой ставки Центрального банка Российской Федерации"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.1",
+              "quote": "принятия Заказчиком решения об одностороннем отказе от исполнения Контракта"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова цена контракта на аудиторскую проверку?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "88 000 ( восемьдесят восемь тысяч ) рублей 00 копеек"
+            }
+          ],
+          "answer_contains": [
+            "88 000"
+          ]
+        },
+        {
+          "question_id": "payment-days",
+          "question": "В какой срок заказчик оплачивает оказанные услуги после подписания акта?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.4",
+              "quote": "в течение 7 (рабочих) дней с даты подписания Сторонами акта"
+            }
+          ],
+          "answer_contains": [
+            "7"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "В каком суде разрешаются споры по контракту?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "10.3",
+              "quote": "Арбитражном суде Нижегородской области"
+            }
+          ],
+          "answer_contains": [
+            "Нижегородской"
+          ]
+        },
+        {
+          "question_id": "auto-renewal",
+          "question": "Предусмотрена ли автоматическая пролонгация контракта на следующий год?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "zakupki-garant-526",
+      "source_page": "https://zakupki.gov.ru/epz/contract/search/results.html",
+      "url": "local://zakupki/zakupki-garant-526.docx",
+      "file": "zakupki-garant-526.docx",
+      "file_sha256": "36b9abd2538bbb20db04e24d122c347debe59bb41ea810eba234bdf1cc32c1ac",
+      "text_sha256": "d23af4b1245ca02d12adcb8b00f801caa2968ac54566bcf3732c9efd005b0109",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "КОНТРАКТ №0357200016925000039-3/526"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1. ПРЕДМЕТ КОНТРАКТА. СРОК ОКАЗА",
+              "quote": "оказанию услуг по сопровождению ранее установленного Электронного периодического справочника «Система ГАРАНТ»"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.2",
+              "quote": "54 000,00 руб. (пятьдесят четыре тысячи рублей 00 коп.)"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "Срок действия Контракта до 31.12.2026"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.6",
+              "quote": "в размере 10 процентов цены контракта, что составляет 5 400,00 руб."
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.11",
+              "quote": "Решение Заказчика об одностороннем отказе от исполнения Контракта"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.2",
+              "quote": "Арбитражном суде Псковской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова цена контракта на сопровождение Системы ГАРАНТ?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.2",
+              "quote": "54 000,00 руб."
+            }
+          ],
+          "answer_contains": [
+            "54 000"
+          ]
+        },
+        {
+          "question_id": "term",
+          "question": "До какой даты действует контракт?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "Срок действия Контракта до 31.12.2026"
+            }
+          ],
+          "answer_contains": [
+            "31.12.2026"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "В каком суде подлежат рассмотрению споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.2",
+              "quote": "Арбитражном суде Псковской области"
+            }
+          ],
+          "answer_contains": [
+            "Псковской"
+          ]
+        },
+        {
+          "question_id": "auto-renewal",
+          "question": "Продлевается ли контракт автоматически на 2027 год?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "zakupki-sukhinichi-pribory",
+      "source_page": "https://zakupki.gov.ru/epz/contract/search/results.html",
+      "url": "local://zakupki/zakupki-sukhinichi-pribory.docx",
+      "file": "zakupki-sukhinichi-pribory.docx",
+      "file_sha256": "b4c910f702a8e93197e7f2e011289bb9745a210fe0318d90488bc77cf236e856",
+      "text_sha256": "55e93a127f5afec3c497eab087e1ef0070b84c340a886fbea43796684e2d2fd0",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "ГБУЗ КО «КОМЦ «Резерв»), именуемое в дальнейшем «Заказчик»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "поставить оборудование для измерения, испытаний и навигации"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "82 800"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "вступает в силу с момента его подписания обеими Сторонами и действует по 31 декабря 2026 г."
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.3",
+              "quote": "одна трехсотая действующей на дату уплаты пени"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.2",
+              "quote": "в связи с односторонним отказом Стороны от исполнения Контракта"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.4",
+              "quote": "Арбитражном суде Калужской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": null
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова цена контракта на поставку измерительного оборудования?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "82 800"
+            }
+          ],
+          "answer_contains": [
+            "82 800"
+          ]
+        },
+        {
+          "question_id": "term",
+          "question": "До какой даты действует контракт?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.1",
+              "quote": "действует по 31 декабря 2026 г."
+            }
+          ],
+          "answer_contains": [
+            "2026"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "В каком арбитражном суде разрешаются споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.4",
+              "quote": "Арбитражном суде Калужской области"
+            }
+          ],
+          "answer_contains": [
+            "Калужской"
+          ]
+        },
+        {
+          "question_id": "foreign-court",
+          "question": "Предусмотрена ли подсудность в Арбитражном суде города Москвы?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "regru-contract-2",
+      "source_page": "https://www.reg.ru/company/documents",
+      "url": "https://img.reg.ru/faq/dogovor_okazaniya_uslug_hostinga_site_080623.pdf",
+      "file": "regru-contract-2.pdf",
+      "file_sha256": "332a223e01df2b672c48d01d7ae05bbf8cda56c5584a71cc141a003e6e31d570",
+      "text_sha256": "0e10a7f5c724f27bd01c54be3bca57c3d57cdee7cbfeb353135c99283c378423",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "Общество с ограниченной ответственностью «Регистратор доменных имен РЕГ.РУ» (ООО «РЕГ.РУ»), именуемое в дальнейшем «Исполнитель»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "предоставлению услуги хостинга, а также иных смежных и дополнительных услуг"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Стоимость услуг/работ по Договору и период их предоставления определяются"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.1",
+              "quote": "настоящий Договор автоматически пролонгируется на каждый последующий год на тех же условиях"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.8",
+              "quote": "оплатить штраф за возобновление услуги в размере ежемесячного платежа по текущему тарифу"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "Договор может быть расторгнут или приостановлен по инициативе Исполнителя"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.1",
+              "quote": "Арбитражного суда г. Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": true,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "auto-renewal",
+          "question": "Пролонгируется ли договор хостинга автоматически?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "9.1",
+              "quote": "автоматически пролонгируется на каждый последующий год"
+            }
+          ],
+          "answer_contains": [
+            "пролонгируется"
+          ]
+        },
+        {
+          "question_id": "termination-notice",
+          "question": "За сколько дней исполнитель уведомляет абонента о расторжении договора по своей инициативе?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.2",
+              "quote": "за 10 (десять) календарных дней до момента расторжения Договора"
+            }
+          ],
+          "answer_contains": [
+            "10"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры с физическими лицами по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.1",
+              "quote": "Савеловского районного суда г. Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Савеловского"
+          ]
+        },
+        {
+          "question_id": "fixed-rubles",
+          "question": "Указана ли в тексте договора фиксированная годовая стоимость хостинга в рублях?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "hse-basic-chair",
+      "source_page": "https://legal.hse.ru/kontract/",
+      "url": "https://legal.hse.ru/data/2019/03/22/1184978219/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202%20%D0%A2%D0%B8%D0%BF%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%84%D0%BE%D1%80%D0%BC%D0%B0%20%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B0%20%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D1%8B%2020.03.2019.docx",
+      "file": "hse-basic-chair.docx",
+      "file_sha256": "e18ca7d226579871a8fe968c102b74e542896da75f78a45f0699d660a831b820",
+      "text_sha256": "5727038ee8ff1287a365ca0d231991a3c2e3ddda9153baf2b73b94efafaa5096",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "именуемое в последующем «Базовая организация»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "создание в НИУ ВШЭ базовой кафедры"
+            }
+          ]
+        },
+        "price": {
+          "present": false,
+          "evidence": []
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "заключается сроком на 5 (пять) лет и автоматически продлевается на тот же срок неограниченное количество раз"
+            }
+          ]
+        },
+        "liability": {
+          "present": false,
+          "evidence": []
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.4",
+              "quote": "Каждая из Сторон вправе в одностороннем порядке отказаться от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": false,
+          "evidence": []
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": true,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "term-renewal",
+          "question": "На какой срок заключается договор о создании базовой кафедры и как он продлевается?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "сроком на 5 (пять) лет и автоматически продлевается на тот же срок"
+            }
+          ],
+          "answer_contains": [
+            "5",
+            "автоматически"
+          ]
+        },
+        {
+          "question_id": "termination-notice",
+          "question": "За сколько календарных дней нужно письменно уведомить другую сторону при одностороннем отказе?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.4",
+              "quote": "за 60 календарных дней до начала нового учебного года"
+            }
+          ],
+          "answer_contains": [
+            "60"
+          ]
+        },
+        {
+          "question_id": "non-profit",
+          "question": "Направлено ли взаимодействие сторон по договору на извлечение прибыли?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.2",
+              "quote": "не направлено на извлечение прибыли"
+            }
+          ],
+          "answer_contains": [
+            "не направлено"
+          ]
+        },
+        {
+          "question_id": "price",
+          "question": "Какова стоимость услуг или размер оплаты по договору о базовой кафедре?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "mts-partner-framework",
+      "source_page": "https://mts.ru",
+      "url": "https://tenders.mts.ru/upload/MTS_Frame_Contract_17_00021%D1%80_03.04.18.PDF",
+      "file": "mts-partner-framework.pdf",
+      "file_sha256": "bd815ffd1d4a806d1157c61972c00116b1a3df448f1ecfa6c2b39fbd10a56085",
+      "text_sha256": "27a6d28aff9ef173d8f421a0ecda7d29aef7edaa3ccc15da0dddd7eaae676d96",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "заключается между юридическим лицом (индивидуальным предпринимателем) (далее - Партнер) и ПАО «МТС»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Партнер обязуется по подписанным Сторонами Заказам"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Цена Товара, Работ, Услуг, размер вознаграждения"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.9",
+              "quote": "Заказ в части агентирования может быть заключен с указанием срока действия Заказа"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.2",
+              "quote": "штрафную неустойку в размере 5% от общей цены соответствующего Заказа"
+            },
+            {
+              "clause_id": "7.8",
+              "quote": "штрафных процентов, исчисляемых в соответствии со ст.395 Гражданского кодекса РФ, но в любом случае не более 20%"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "12.4",
+              "quote": "МТС имеет право в любое время в одностороннем порядке отказаться от исполнения соответствующего Заказа"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.4.2",
+              "quote": "Арбитражный суд города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "partner-penalty",
+          "question": "Какая штрафная неустойка предусмотрена для партнера за просрочку?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.2",
+              "quote": "штрафную неустойку в размере 5% от общей цены соответствующего Заказа"
+            }
+          ],
+          "answer_contains": [
+            "5"
+          ]
+        },
+        {
+          "question_id": "mts-penalty-cap",
+          "question": "Какой предел штрафных процентов установлен для МТС при неоплате?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.8",
+              "quote": "не более 20% от неоплаченной в срок суммы"
+            }
+          ],
+          "answer_contains": [
+            "20"
+          ]
+        },
+        {
+          "question_id": "large-claim-court",
+          "question": "В какой суд подается иск, если цена иска превышает 30 000 000 рублей?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "11.4.2",
+              "quote": "Арбитражный суд города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "auto-renewal",
+          "question": "Содержит ли рамочный договор условие об автоматической пролонгации на новый год?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "pecom-freight-offer",
+      "source_page": "https://pecom.ru",
+      "url": "https://pecom.ru/upload/iblock/108/oferta_avto_2014_01.06.2014.pdf",
+      "file": "pecom-freight-offer.pdf",
+      "file_sha256": "f799c41e3961d01773f2f77176f33f643dd7b9cee5cb6d00b5527a1eccfc90a1",
+      "text_sha256": "eed961e3f8ecef8b4f37800dc08aa802b43653a98aab62f56a1b65b6612e7a29",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "Общества с ограниченной ответственностью «ПЕРВАЯ ЭКСПЕДИЦИОННАЯ КОМПАНИЯ Восток»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Экспедитор обязуется за вознаграждение и за счет Клиента организовать оказание услуг, связанных с перевозкой груза Клиента"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1.3",
+              "quote": "стоимости услуг (тарифы Экспедитора)"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.1",
+              "quote": "Договор вступает в силу с момента его акцепта и действует до 31 декабря 2014 г. включительно"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.1",
+              "quote": "Экспедитор несет ответственность перед Клиентом в виде возмещения реального ущерба"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.9",
+              "quote": "Экспедитор вправе прекратить оказание дополнительных услуг в одностороннем порядке"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.1",
+              "quote": "в Арбитражном суде г. Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "term",
+          "question": "До какой даты действует договор публичной оферты ПЭК?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "8.1",
+              "quote": "действует до 31 декабря 2014 г. включительно"
+            }
+          ],
+          "answer_contains": [
+            "2014"
+          ]
+        },
+        {
+          "question_id": "payment-term",
+          "question": "В какой срок клиент обязан оплатить счета экспедитора?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "6.1",
+              "quote": "не позднее 3 (трех) банковских дней с даты выставления счета"
+            }
+          ],
+          "answer_contains": [
+            "3"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры с юридическими лицами и ИП?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "7.1",
+              "quote": "в Арбитражном суде г. Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "daily-penalty-pct",
+          "question": "Установлена ли в договоре ежедневная пеня в процентах за просрочку доставки груза?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "selectel-1c-cloud",
+      "source_page": "https://selectel.ru/about/documents/",
+      "url": "https://files.selectel.ru/docs/ru/conditions-1c.pdf",
+      "file": "selectel-1c-cloud.pdf",
+      "file_sha256": "5603d1abedadd5b6f9989c87fde976428f80294acbb9400a2aa38d1d9135881e",
+      "text_sha256": "7dfe1dbaf940bc7b751f67c4488c2d0e199e078792de3a1cdd276f3b85337338",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "Исполнитель в рамках оказываемой / заказанной основной услуги"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "предоставляет Заказчику дополнительную услугу в виде комплекса услуг по предоставлению права"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Услуга оплачивается в порядке, сроки и форме, установленных Соглашением и тарифами"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "вступает в силу с 24 августа 2021 г."
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.8",
+              "quote": "не несет ответственность за возможные неполадки в работоспособности Программного продукта 1С"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "Заказчик может самостоятельно отказаться от Услуги"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": false,
+          "evidence": []
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "effective-date",
+          "question": "С какой даты вступают в силу условия предоставления доступа к 1С?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "вступает в силу с 24 августа 2021 г."
+            }
+          ],
+          "answer_contains": [
+            "24 августа 2021"
+          ]
+        },
+        {
+          "question_id": "cancel-way",
+          "question": "Как заказчик может отказаться от услуги?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "путем направления через Тикет-систему Исполнителя соответствующей заявки"
+            }
+          ],
+          "answer_contains": [
+            "Тикет-систему"
+          ]
+        },
+        {
+          "question_id": "third-party-ban",
+          "question": "Вправе ли заказчик передавать программный продукт 1С третьим лицам?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.1",
+              "quote": "Заказчик не вправе передавать, предоставлять во временное пользование, распространять Программный продукт 1С, третьим лицам"
+            }
+          ],
+          "answer_contains": [
+            "не вправе"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой арбитражный суд указан в условиях использования сервиса 1С?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    }
+  ]
+}

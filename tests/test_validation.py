@@ -220,3 +220,75 @@ def test_runner_saves_checkpoints_and_refuses_to_repeat_existing_run(
     assert json.loads(checkpoint.read_text())["analysis"] == record["analysis"]
     assert validation_main() == 1
     assert calls == ["analyze", "ask"]
+
+
+def test_local_source_prepare_verifies_existing_and_errors_when_missing(
+    pilot, monkeypatch, tmp_path
+):
+    manifest, _, data_dir = pilot
+    local_manifest = copy.deepcopy(manifest)
+    local_manifest.cases[0].url = "local://zakupki/sample.docx"
+    manifest_path = data_dir / "local-manifest.json"
+    manifest_path.write_text(local_manifest.model_dump_json(), encoding="utf-8")
+
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "validation",
+            "--manifest",
+            str(manifest_path),
+            "--data-dir",
+            str(data_dir),
+            "prepare",
+        ],
+    )
+    assert validation_main() == 0
+
+    empty_dir = tmp_path / "missing_local"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "validation",
+            "--manifest",
+            str(manifest_path),
+            "--data-dir",
+            str(empty_dir),
+            "prepare",
+        ],
+    )
+    assert validation_main() == 1
+
+
+def test_real_50_contract_dev_and_test_manifests_are_disjoint_and_complete():
+    data_dir = Path(__file__).parents[1] / "data"
+    dev = load_manifest(data_dir / "ru-dev-15.json")
+    test = load_manifest(data_dir / "ru-test-35.json")
+
+    assert len(dev.cases) == 15
+    assert len(test.cases) == 35
+    dev_ids = {case.document_id for case in dev.cases}
+    test_ids = {case.document_id for case in test.cases}
+    assert dev_ids.isdisjoint(test_ids)
+    assert {case.file for case in dev.cases}.isdisjoint(
+        {case.file for case in test.cases}
+    )
+
+    all_cases = [*dev.cases, *test.cases]
+    assert len(all_cases) == 50
+    assert all(not case.url.startswith("synthetic://") for case in all_cases)
+    assert sum(len(case.questions) for case in all_cases) == 200
+
+    for split in (dev, test):
+        for risk_key in (
+            "unilateral_termination",
+            "auto_renewal",
+            "asymmetric_penalty",
+        ):
+            labels = [case.risks[risk_key] for case in split.cases]
+            assert True in labels, f"Missing positive {risk_key}"
+            assert False in labels, f"Missing negative {risk_key}"
+        assert any(
+            not check.present for case in split.cases for check in case.fields.values()
+        )
+        assert any(q.present for case in split.cases for q in case.questions)
+        assert any(not q.present for case in split.cases for q in case.questions)

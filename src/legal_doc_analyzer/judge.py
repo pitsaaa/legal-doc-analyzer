@@ -8,6 +8,7 @@ import logging
 import os
 import time
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -21,6 +22,7 @@ from legal_doc_analyzer.pipeline.models import (
     AnalysisResult,
     ChatAnswer,
     Clause,
+    FieldCitation,
 )
 from legal_doc_analyzer.pipeline.parser import parse_contract
 from legal_doc_analyzer.pipeline.risks import RISK_TITLES
@@ -121,6 +123,27 @@ def _format_evidence_clauses(
     return "\n\n".join(blocks)
 
 
+def _format_additional_cited_clauses(
+    citations: list[FieldCitation],
+    check: FieldCheck,
+    clauses_by_id: dict[str, Clause],
+) -> str:
+    shown = {item.clause_id for item in check.evidence}
+    blocks: list[str] = []
+    for citation in citations:
+        if citation.unique_id in shown:
+            continue
+        clause = clauses_by_id.get(citation.unique_id)
+        if clause is not None:
+            shown.add(citation.unique_id)
+            blocks.append(f"[Процитированный пункт: {clause.unique_id}]\n{clause.text}")
+    if not blocks:
+        return ""
+    return "\n\nДОПОЛНИТЕЛЬНЫЕ ПУНКТЫ ДОГОВОРА, НА КОТОРЫЕ СОСЛАЛАСЬ СИСТЕМА:\n" + (
+        "\n\n".join(blocks[:4])
+    )
+
+
 def _build_chat_prompt(
     question_text: str,
     check: FieldCheck,
@@ -135,13 +158,14 @@ def _build_chat_prompt(
     facts_line = (
         ", ".join(answer_contains) if answer_contains else "(не заданы / отказ)"
     )
+    extra = _format_additional_cited_clauses(answer.citations, check, clauses_by_id)
     return (
         "ЗАДАЧА: оценить ответ RAG-чата по договору.\n"
         f"ВОПРОС: {question_text}\n"
         f"ЭТАЛОН (ответ есть в договоре?): {check.present}\n"
         f"ОЖИДАЕМЫЕ ОПОРНЫЕ ФАКТЫ: {facts_line}\n\n"
         f"ЭТАЛОННЫЕ ФРАГМЕНТЫ ДОГОВОРА:\n"
-        f"{_format_evidence_clauses(check, clauses_by_id)}\n\n"
+        f"{_format_evidence_clauses(check, clauses_by_id)}{extra}\n\n"
         "ОТВЕТ СИСТЕМЫ:\n"
         f"- found: {answer.found}\n"
         f"- answer: {answer.answer}\n"
@@ -160,12 +184,13 @@ def _build_field_prompt(
         "\n".join(f"- [{c.clause_id}] {c.quote}" for c in predicted.citations)
         or "(цитаты отсутствуют)"
     )
+    extra = _format_additional_cited_clauses(predicted.citations, check, clauses_by_id)
     return (
         "ЗАДАЧА: оценить извлечённое поле сводки договора.\n"
         f"ПОЛЕ: {field_key} ({SUMMARY_FIELDS[field_key]})\n"
         f"ЭТАЛОН (поле присутствует?): {check.present}\n\n"
         f"ЭТАЛОННЫЕ ФРАГМЕНТЫ ДОГОВОРА:\n"
-        f"{_format_evidence_clauses(check, clauses_by_id)}\n\n"
+        f"{_format_evidence_clauses(check, clauses_by_id)}{extra}\n\n"
         "РЕЗУЛЬТАТ СИСТЕМЫ:\n"
         f"- found: {predicted.found}\n"
         f"- value: {predicted.value or '(пусто)'}\n"
@@ -338,6 +363,7 @@ def evaluate_with_judge(
     *,
     targets: tuple[TargetType, ...] = ("chat", "summary_field", "risk"),
     checkpoint_dir: Path | None = None,
+    before_document: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Run LLM-as-a-Judge over saved pipeline predictions (one call per item)."""
     if not targets:
@@ -359,6 +385,8 @@ def evaluate_with_judge(
         case = gold[doc_id]
         if record.get("text_sha256") != case.text_sha256:
             raise ValueError(f"Prediction text hash mismatch: {doc_id}")
+        if before_document is not None:
+            before_document()
 
         clauses = _load_clauses(case, data_dir)
         clauses_by_id = {clause.unique_id: clause for clause in clauses}
