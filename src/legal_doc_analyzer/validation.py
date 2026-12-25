@@ -14,12 +14,26 @@ import httpx
 from dotenv import load_dotenv
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from legal_doc_analyzer.pipeline.llm_client import ground_quote_in_clause
+from legal_doc_analyzer.judge import (
+    TargetType,
+    evaluate_with_judge,
+    judge_config_from_environment,
+)
+from legal_doc_analyzer.pipeline.llm_client import (
+    StructuredLLMClient,
+    ground_quote_in_clause,
+)
 from legal_doc_analyzer.pipeline.models import AnalysisResult, ChatAnswer, FieldCitation
 from legal_doc_analyzer.pipeline.parser import parse_contract
 from legal_doc_analyzer.pipeline.risks import RISK_TITLES
 from legal_doc_analyzer.pipeline.segmenter import segment_contract
 from legal_doc_analyzer.pipeline.service import ContractAnalyzer
+from legal_doc_analyzer.rag_metrics import (
+    RetrievalObservation,
+    evaluate_retrieval,
+    score_retrieval_observations,
+)
+from legal_doc_analyzer.synthetic_data import generate_synthetic_docx
 
 __all__ = ["PilotManifest", "load_manifest", "check_data", "score", "main"]
 
@@ -83,8 +97,8 @@ class PilotCase(BaseModel):
             ".pdf",
         }:
             raise ValueError("Expected a plain DOCX/PDF filename")
-        if not self.url.startswith("https://"):
-            raise ValueError("Use HTTPS sources")
+        if not self.url.startswith(("https://", "synthetic://")):
+            raise ValueError("Use HTTPS or synthetic:// sources")
         ids = [q.question_id for q in self.questions]
         if len(set(ids)) != len(ids):
             raise ValueError("Question IDs must be unique within a document")
@@ -124,14 +138,23 @@ def _download(manifest: PilotManifest, data_dir: Path) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     with httpx.Client(timeout=60, follow_redirects=True) as client:
         for case in manifest.cases:
-            if (data_dir / case.file).exists():
+            target = data_dir / case.file
+            if target.exists():
                 _verified_path(case, data_dir)
+                continue
+            if case.url.startswith("synthetic://"):
+                payload = generate_synthetic_docx(case.document_id, target)
+                if hashlib.sha256(payload).hexdigest() != case.file_sha256:
+                    target.unlink(missing_ok=True)
+                    raise ValueError(
+                        f"Synthetic source hash mismatch: {case.document_id}"
+                    )
                 continue
             response = client.get(case.url)
             response.raise_for_status()
             if hashlib.sha256(response.content).hexdigest() != case.file_sha256:
                 raise ValueError(f"Downloaded source changed: {case.document_id}")
-            (data_dir / case.file).write_bytes(response.content)
+            target.write_bytes(response.content)
 
 
 def check_data(manifest: PilotManifest, data_dir: Path) -> dict[str, object]:
@@ -215,6 +238,7 @@ def score(
     field_correct = field_total = failures = question_total = 0
     answerable_correct = evidence_correct = fact_correct = retrieval_hits = 0
     positive_questions = verified_citations = citation_total = 0
+    retrieval_observations: list[RetrievalObservation] = []
     for record in records:
         uid = str(record["document_id"])
         if uid not in gold or uid in seen:
@@ -267,13 +291,28 @@ def score(
             )
             abstained = bool(answer and not answer.found and not check.present)
             evidence_correct += int(supported or abstained)
-            if answer and check.present:
-                retrieval_hits += int(
-                    bool(
-                        set(answer.retrieved_clause_ids)
-                        & {e.clause_id for e in check.evidence}
+            if check.present:
+                retrieved_ids = (
+                    tuple(answer.retrieved_clause_ids) if answer is not None else ()
+                )
+                retrieval_observations.append(
+                    RetrievalObservation(
+                        document_id=uid,
+                        item_id=question_id,
+                        query=check.question,
+                        expected_clause_ids=tuple(
+                            dict.fromkeys(e.clause_id for e in check.evidence)
+                        ),
+                        retrieved_clause_ids=retrieved_ids,
                     )
                 )
+                if answer:
+                    retrieval_hits += int(
+                        bool(
+                            set(answer.retrieved_clause_ids)
+                            & {e.clause_id for e in check.evidence}
+                        )
+                    )
             fact_correct += int(
                 abstained
                 or (
@@ -321,6 +360,9 @@ def score(
         "answer_evidence_accuracy": _ratio(evidence_correct, question_total),
         "answer_fact_accuracy": _ratio(fact_correct, question_total),
         "retrieval_hit_at_6": _ratio(retrieval_hits, positive_questions),
+        "retrieval": score_retrieval_observations(
+            retrieval_observations, k_values=(1, 3, 6), include_details=False
+        ),
         "citation_verbatim_rate": _ratio(verified_citations, citation_total),
         "verified_citations": verified_citations,
         "citations": citation_total,
@@ -424,6 +466,23 @@ def main() -> int:
     evaluate = commands.add_parser("score", help="Score saved outputs without an API")
     evaluate.add_argument("--predictions", type=Path, required=True)
     evaluate.add_argument("--output", type=Path, required=True)
+    rag_eval = commands.add_parser(
+        "eval-rag",
+        help="Evaluate RAG retrieval offline (Accuracy/Precision/Recall/F1/MRR)",
+    )
+    rag_eval.add_argument("--document-id")
+    rag_eval.add_argument("--top-k", type=int, default=6)
+    rag_eval.add_argument("--output", type=Path, required=True)
+    judge_cmd = commands.add_parser(
+        "judge", help="Paid LLM-as-a-Judge evaluation over saved predictions"
+    )
+    judge_cmd.add_argument("--predictions", type=Path, required=True)
+    judge_cmd.add_argument(
+        "--targets",
+        default="chat,summary_field,risk",
+        help="Comma-separated target types: chat, summary_field, risk",
+    )
+    judge_cmd.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     load_dotenv(Path.cwd() / ".env", override=False)
@@ -439,6 +498,56 @@ def main() -> int:
             )
         elif args.command == "run":
             return _run(args, manifest)
+        elif args.command == "eval-rag":
+            rag_report = evaluate_retrieval(
+                manifest,
+                args.data_dir,
+                top_k=args.top_k,
+                document_id=args.document_id,
+            )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(
+                json.dumps(rag_report, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            print(
+                json.dumps(
+                    rag_report["questions"]["at_k"], ensure_ascii=False, indent=2
+                )
+            )
+        elif args.command == "judge":
+            raw_targets = [
+                part.strip() for part in args.targets.split(",") if part.strip()
+            ]
+            allowed: dict[str, TargetType] = {
+                "chat": "chat",
+                "summary_field": "summary_field",
+                "risk": "risk",
+            }
+            if not raw_targets or any(t not in allowed for t in raw_targets):
+                raise ValueError(
+                    "Targets must be a comma-separated subset of: "
+                    "chat, summary_field, risk"
+                )
+            selected_targets = tuple(allowed[t] for t in raw_targets)
+            records = [
+                json.loads(line)
+                for line in args.predictions.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("x", encoding="utf-8") as handle:
+                judge_client = StructuredLLMClient(judge_config_from_environment())
+                report = evaluate_with_judge(
+                    manifest,
+                    records,
+                    args.data_dir,
+                    judge_client,
+                    targets=selected_targets,
+                    checkpoint_dir=args.output.with_suffix(".checkpoints"),
+                )
+                handle.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+            print(json.dumps(report["overall"], ensure_ascii=False, indent=2))
         else:
             records = [
                 json.loads(line)

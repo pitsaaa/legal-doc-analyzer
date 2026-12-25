@@ -1,0 +1,693 @@
+{
+  "schema_version": 1,
+  "annotation_status": "reviewed",
+  "annotation_note": "Синтетический контрольный набор из 5 заполненных русскоязычных договоров (DOCX с таблицами и приложением), специально покрывающий все три категории рисков (односторонний отказ, автопролонгация, несимметричная неустойка), положительные и отрицательные поля, а также 25 вопросов (18 с ответом и 7 без ответа).",
+  "cases": [
+    {
+      "document_id": "synth-it-services-risks",
+      "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
+      "url": "synthetic://synth-it-services-risks",
+      "file": "synth-it-services-risks.docx",
+      "file_sha256": "b266d4967efd6649deec5fa45dc9e81ddafbf011edfe255a50bff8328a156c6f",
+      "text_sha256": "80ac96390ccc426e841aca4ea68e9dbbec9d2de990f0bc8fcc0ab00cf18a4056",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "«ТехноПлатформа» (именуемое в дальнейшем «Заказчик»)"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "выполнить разработку и внедрение модуля аналитики данных"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "1 250 000 (один миллион двести пятьдесят тысяч) рублей"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "действует до 31 декабря 2026 года"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.2",
+              "quote": "пеню в размере 0,5% от общей цены Договора за каждый день"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.1",
+              "quote": "в одностороннем внесудебном порядке отказаться от исполнения Договора"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": true,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова общая стоимость услуг по договору?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "1 250 000 (один миллион двести пятьдесят тысяч) рублей"
+            }
+          ],
+          "answer_contains": [
+            "1 250 000"
+          ]
+        },
+        {
+          "question_id": "renewal",
+          "question": "За сколько дней нужно уведомить об отказе от автопролонгации?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.2",
+              "quote": "не менее чем за 30 календарных дней до окончания срока"
+            }
+          ],
+          "answer_contains": [
+            "30"
+          ]
+        },
+        {
+          "question_id": "executor-penalty",
+          "question": "Какая ежедневная пеня установлена для Исполнителя?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.2",
+              "quote": "пеню в размере 0,5% от общей цены Договора"
+            }
+          ],
+          "answer_contains": [
+            "0,5"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "В каком суде рассматриваются споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.2",
+              "quote": "Арбитражном суде города Москвы"
+            }
+          ],
+          "answer_contains": [
+            "Москвы"
+          ]
+        },
+        {
+          "question_id": "currency-clause",
+          "question": "Предусмотрена ли оплата договора в евро или долларах США?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "synth-office-lease-renewal",
+      "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
+      "url": "synthetic://synth-office-lease-renewal",
+      "file": "synth-office-lease-renewal.docx",
+      "file_sha256": "3ace41b1ed7bd5a972ebf7e94cd27e04562494e3ed56fc5dc1cb3c1751eb56af",
+      "text_sha256": "dde662e60aede006d2036331bf52783d82d6250f5fc721100efc800d1d13559a",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "АО «УралНедвижимость» («Арендодатель») и ООО «ВекторЛогистика»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "офисное помещение площадью 95 кв. м"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Ежемесячная арендная плата составляет 180 000 рублей"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "Срок аренды составляет 11 месяцев"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "уплачивает пеню 0,1% за каждый день просрочки"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.3",
+              "quote": "исключительно по соглашению Сторон либо в судебном порядке"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.1",
+              "quote": "Арбитражном суде Свердловской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": true,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "rent",
+          "question": "Каков размер ежемесячной арендной платы?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Ежемесячная арендная плата составляет 180 000 рублей"
+            }
+          ],
+          "answer_contains": [
+            "180 000"
+          ]
+        },
+        {
+          "question_id": "area",
+          "question": "Какая площадь арендуемого помещения?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "офисное помещение площадью 95 кв. м"
+            }
+          ],
+          "answer_contains": [
+            "95"
+          ]
+        },
+        {
+          "question_id": "renewal-notice",
+          "question": "За сколько дней нужно отказаться от продления аренды?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.2",
+              "quote": "письменный отказ за 60 календарных дней"
+            }
+          ],
+          "answer_contains": [
+            "60"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой арбитражный суд рассматривает споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "5.1",
+              "quote": "Арбитражном суде Свердловской области"
+            }
+          ],
+          "answer_contains": [
+            "Свердловской"
+          ]
+        },
+        {
+          "question_id": "sublease",
+          "question": "Разрешена ли субаренда помещения третьим лицам?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "synth-supply-balanced",
+      "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
+      "url": "synthetic://synth-supply-balanced",
+      "file": "synth-supply-balanced.docx",
+      "file_sha256": "745667922e5b4720bb656dfaa3cc4a39d92fa65fb6b5d299bf1f048f48d99010",
+      "text_sha256": "a4ec600d7f514631c096d0388108edf39fd2721162dee509a7aee1df5321204c",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "ООО «ВолгаПром» («Поставщик») и АО «КамЗавод» («Покупатель»)"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "поставить промышленные датчики температуры"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.2",
+              "quote": "Цена Договора составляет 640 000 рублей"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Договор действует до 30 июня 2026 года"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "пеню в размере 0,1% от стоимости непоставленного товара"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.1",
+              "quote": "по взаимному письменному соглашению Сторон или по решению суда"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.2",
+              "quote": "Арбитражном суде Республики Татарстан"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": false,
+        "asymmetric_penalty": false
+      },
+      "questions": [
+        {
+          "question_id": "price",
+          "question": "Какова общая цена поставки датчиков?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.2",
+              "quote": "Цена Договора составляет 640 000 рублей"
+            }
+          ],
+          "answer_contains": [
+            "640 000"
+          ]
+        },
+        {
+          "question_id": "delivery-term",
+          "question": "В какой срок должна быть выполнена поставка?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "в течение 20 рабочих дней с даты подписания"
+            }
+          ],
+          "answer_contains": [
+            "20"
+          ]
+        },
+        {
+          "question_id": "warranty",
+          "question": "Каков гарантийный срок на поставленные датчики?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Прил.1:1.1",
+              "quote": "Гарантийный срок на поставленные датчики составляет 24 месяца"
+            }
+          ],
+          "answer_contains": [
+            "24"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "В каком суде разрешаются споры?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "4.2",
+              "quote": "Арбитражном суде Республики Татарстан"
+            }
+          ],
+          "answer_contains": [
+            "Татарстан"
+          ]
+        },
+        {
+          "question_id": "prepayment",
+          "question": "Указан ли в договоре размер предоплаты в процентах?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "synth-consulting-asymmetric",
+      "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
+      "url": "synthetic://synth-consulting-asymmetric",
+      "file": "synth-consulting-asymmetric.docx",
+      "file_sha256": "1fe13b5225b3a0fbb4f8f529127c3dd1a8fc40e35284a22b0976f4d1b8485790",
+      "text_sha256": "47df9d10e519498e991d05041150142a1e740ac1f6dabcfef5cb80118098b529",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "ООО «СибФинанс» («Заказчик») и ИП Смирнов А.В. («Исполнитель»)"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "услуги по налоговому аудиту за 2025 год"
+            }
+          ]
+        },
+        "price": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.2",
+              "quote": "Вознаграждение Исполнителя составляет 220 000 рублей"
+            }
+          ]
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "передаётся Заказчику до 31 мая 2026 года"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "неустойку в размере 0,3% от вознаграждения за каждый день"
+            }
+          ]
+        },
+        "termination": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.2",
+              "quote": "в одностороннем порядке отказаться от Договора в любой момент"
+            }
+          ]
+        },
+        "jurisdiction": {
+          "present": false,
+          "evidence": []
+        }
+      },
+      "risks": {
+        "unilateral_termination": true,
+        "auto_renewal": false,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "fee",
+          "question": "Каков размер вознаграждения Исполнителя?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.2",
+              "quote": "Вознаграждение Исполнителя составляет 220 000 рублей"
+            }
+          ],
+          "answer_contains": [
+            "220 000"
+          ]
+        },
+        {
+          "question_id": "deadline",
+          "question": "До какой даты передаётся итоговый отчёт?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "передаётся Заказчику до 31 мая 2026 года"
+            }
+          ],
+          "answer_contains": [
+            "31 мая 2026"
+          ]
+        },
+        {
+          "question_id": "penalty",
+          "question": "Какая неустойка установлена за задержку отчёта?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "неустойку в размере 0,3% от вознаграждения"
+            }
+          ],
+          "answer_contains": [
+            "0,3"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой конкретный суд указан в договоре для споров?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        },
+        {
+          "question_id": "renewal",
+          "question": "Есть ли в договоре автоматическая пролонгация?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    },
+    {
+      "document_id": "synth-nda-minimal",
+      "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
+      "url": "synthetic://synth-nda-minimal",
+      "file": "synth-nda-minimal.docx",
+      "file_sha256": "09d15676c0d999e5c7ca50b508d56093dca077030836881938ddbb8ea3566350",
+      "text_sha256": "582a1e4f3474df580480b2a4df8fc7c57f64e69919b952c3a9feff437b626032",
+      "fields": {
+        "parties": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "Преамбула",
+              "quote": "АО «БиоЛаб» («Раскрывающая сторона») и ООО «МедТест»"
+            }
+          ]
+        },
+        "subject": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "1.1",
+              "quote": "режим неразглашения коммерческой тайны и технической документации"
+            }
+          ]
+        },
+        "price": {
+          "present": false,
+          "evidence": []
+        },
+        "term": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Соглашение действует 3 года с даты подписания"
+            }
+          ]
+        },
+        "liability": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "фиксированный штраф в размере 500 000 рублей"
+            }
+          ]
+        },
+        "termination": {
+          "present": false,
+          "evidence": []
+        },
+        "jurisdiction": {
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.2",
+              "quote": "Арбитражном суде Самарской области"
+            }
+          ]
+        }
+      },
+      "risks": {
+        "unilateral_termination": false,
+        "auto_renewal": true,
+        "asymmetric_penalty": true
+      },
+      "questions": [
+        {
+          "question_id": "fine",
+          "question": "Какой штраф предусмотрен за разглашение информации?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.1",
+              "quote": "фиксированный штраф в размере 500 000 рублей"
+            }
+          ],
+          "answer_contains": [
+            "500 000"
+          ]
+        },
+        {
+          "question_id": "duration",
+          "question": "Сколько лет действует соглашение изначально?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "2.1",
+              "quote": "Соглашение действует 3 года с даты подписания"
+            }
+          ],
+          "answer_contains": [
+            "3"
+          ]
+        },
+        {
+          "question_id": "court",
+          "question": "Какой суд рассматривает споры по соглашению?",
+          "present": true,
+          "evidence": [
+            {
+              "clause_id": "3.2",
+              "quote": "Арбитражном суде Самарской области"
+            }
+          ],
+          "answer_contains": [
+            "Самарской"
+          ]
+        },
+        {
+          "question_id": "price",
+          "question": "Какова стоимость услуг по этому соглашению?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        },
+        {
+          "question_id": "unilateral",
+          "question": "Описан ли порядок одностороннего отказа от соглашения?",
+          "present": false,
+          "evidence": [],
+          "answer_contains": []
+        }
+      ]
+    }
+  ]
+}

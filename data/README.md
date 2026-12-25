@@ -1,7 +1,8 @@
 # Данные
 
-Корпуса и предсказания исключены из Git. Здесь версионируются только этот файл
-и `ru-pilot.json`: ссылки на источники, SHA256 и небольшая черновая разметка.
+Корпуса и предсказания исключены из Git. Здесь версионируются только этот файл,
+`ru-pilot.json` (открытые формы) и `ru-synthetic.json` (синтетический набор с рисками):
+ссылки/идентификаторы, SHA256 и разметка.
 CUAD по-прежнему скачивается командой из основного README в `data/cuad/`.
 
 ## Пилот русского пайплайна
@@ -32,10 +33,41 @@ uv run python -m legal_doc_analyzer.validation check
 сканов и заполненных цен; поля представлены преимущественно положительными
 примерами. Нужны дополнительные договоры и отдельная отложенная выборка.
 
-## Запуск и оценка
+## Синтетический набор с рисками (`ru-synthetic.json`)
 
-Только команда `run` обращается к модели. Один анализ договора состоит из
-нескольких вызовов LLM, каждый вопрос — ещё одного. Автоматических повторов нет.
+Чтобы закрыть пробелы пустых шаблонов (отсутствие автопролонгации, заполненных
+сумм и отрицательных примеров полей), добавлен воспроизводимый набор из
+**5 заполненных русскоязычных DOCX-договоров** (`synthetic_data.py`):
+
+- покрывает положительные и отрицательные случаи всех 3 рисков
+  (односторонний отказ, автопролонгация, несимметричная неустойка);
+- включает таблицы, приложение (`Приложение № 1`), заполненные суммы и даты,
+  отрицательные поля и **25 вопросов** (18 с ответом, 7 без ответа);
+- генерируется локально без интернета с фиксированными SHA256:
+
+```bash
+uv run python -m legal_doc_analyzer.validation \
+  --manifest data/ru-synthetic.json --data-dir data/ru_synthetic prepare
+uv run python -m legal_doc_analyzer.validation \
+  --manifest data/ru-synthetic.json --data-dir data/ru_synthetic check
+```
+
+## Оценка RAG-поиска (офлайн, без LLM)
+
+Команда `eval-rag` считает `Accuracy (Hit@K)`, `Precision@K`, `Recall@K`,
+`F1@K` (macro и micro) и `MRR` для `K ∈ {1, 3, 6}` по вопросам и по полям
+без обращений к API:
+
+```bash
+uv run python -m legal_doc_analyzer.validation \
+  --manifest data/ru-synthetic.json --data-dir data/ru_synthetic \
+  eval-rag --output runs/ru-synthetic/rag-metrics.json
+```
+
+## Запуск, оценка и LLM-as-a-Judge
+
+Только команды `run` и `judge` обращаются к модели. Один анализ договора состоит
+из нескольких вызовов LLM, каждый вопрос — ещё одного. Автоматических повторов нет.
 
 ```bash
 # Один договор и один вопрос; это платный запуск.
@@ -43,11 +75,23 @@ uv run python -m legal_doc_analyzer.validation run \
   --document-id spbstu-parking --question-id court \
   --output runs/ru-pilot/predictions.jsonl
 
-# Только оценка уже сохранённых ответов, без обращений к API.
+# Детерминированные метрики + retrieval (Accuracy/Precision/Recall/F1/MRR), без API.
 uv run python -m legal_doc_analyzer.validation score \
   --predictions runs/ru-pilot/predictions.jsonl \
   --output runs/ru-pilot/metrics.json
+
+# Оценка качества генерации через LLM-as-a-Judge (платный запуск, 1 вызов на элемент).
+uv run python -m legal_doc_analyzer.validation judge \
+  --predictions runs/ru-pilot/predictions.jsonl \
+  --targets chat,summary_field,risk \
+  --output runs/ru-pilot/judge-metrics.json
 ```
+
+Для `judge` можно задать отдельную модель-судью через `JUDGE_LLM_MODEL`,
+`JUDGE_LLM_BASE_URL` и `JUDGE_LLM_API_KEY` в `.env`. Судья оценивает каждый
+элемент по шкале 1–5 (`correctness`, `completeness`, `faithfulness`), выставляет
+`passed` и краткое обоснование. Ошибки и отсутствующие предсказания учитываются
+в знаменателе `pass_rate`.
 
 Без `--document-id` обрабатываются все три документа; без `--question-id` — все
 вопросы выбранных документов. `--no-questions` запускает только анализ.

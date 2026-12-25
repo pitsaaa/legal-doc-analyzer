@@ -27,9 +27,28 @@ uv run streamlit run src/legal_doc_analyzer/ui.py
 ещё один. Результат хранится в сессии, его можно скачать как JSON.
 Проверка цитаты подтверждает наличие текста, но не правильность вывода модели.
 
-Открытые формы для проверки и инструменты валидации описаны в
-[data/README.md](data/README.md). Черновую разметку нужно проверить человеку;
-это небольшой пилот, а не итоговая оценка качества.
+Открытые формы для проверки и инструменты валидации (включая офлайн-метрики RAG,
+`LLM-as-a-Judge` и синтетический набор с рисками) описаны в
+[data/README.md](data/README.md).
+
+### Деплой в Streamlit Community Cloud
+
+Для развёртывания в бесплатном [Streamlit Community Cloud](https://share.streamlit.io/)
+в корне репозитория подготовлены `streamlit_app.py`, `requirements.txt` и
+`.streamlit/config.toml`:
+
+1. Войдите через GitHub на `share.streamlit.io` и нажмите **New app**.
+2. Выберите репозиторий, ветку `main` и главный файл `streamlit_app.py`.
+3. В **Advanced settings → Secrets** вставьте настройки модели (в формате TOML):
+
+```toml
+NEURAL_DEEP_API_KEY = "ваш_ключ"
+LLM_MODEL = "qwen3.6-35b-a3b"
+LLM_BASE_URL = "https://api.neuraldeep.ru/v1"
+EMBEDDING_BACKEND = "lexical"
+```
+
+4. Нажмите **Deploy** — секреты автоматически пробрасываются в переменные окружения.
 
 ## Бейзлайны на CUAD
 
@@ -234,10 +253,15 @@ src/legal_doc_analyzer/
   batch.py           # полный проход CUAD, контрольные точки и квоты
   cli.py             # команды: download-cuad / predict / evaluate / analyze
   ui.py              # Streamlit: загрузка, сводка, риски, вопросы и цитаты
-  validation.py      # подготовка и оценка русского пилота
+  validation.py      # подготовка, прогон и оценка русского набора (score / eval-rag / judge)
+  rag_metrics.py     # офлайн-метрики RAG-поиска: Accuracy/Hit@K, Precision, Recall, F1, MRR
+  judge.py           # LLM-as-a-Judge для оценки генерации (чат, сводка, риски)
+  synthetic_data.py  # детерминированный генератор 5 синтетических договоров с рисками
   pipeline/          # пайплайн анализа русскоязычных договоров (DOCX/PDF, RAG, риски, ГК РФ)
+streamlit_app.py     # точка входа для Streamlit Community Cloud
 tests/               # синтетические примеры и офлайн-проверка HTTP
-data/ru-pilot.json   # источники, хеши и черновые проверки; сам корпус вне Git
+data/ru-pilot.json   # открытые формы (источники, хеши, черновые проверки)
+data/ru-synthetic.json  # синтетический набор из 5 договоров (все 3 риска, 25 вопросов)
 reports/             # сводка результатов и выбранные агрегированные метрики
 .agents/skills/      # общие навыки команды с лицензиями и источником
 ```

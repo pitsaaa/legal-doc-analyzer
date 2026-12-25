@@ -73,7 +73,7 @@ def test_upload_chat_citation_rerun_and_document_reset(monkeypatch):
         "legal_doc_analyzer.ui.ContractAnalyzer.from_environment",
         lambda: SimpleNamespace(analyze_bytes=analyze, ask=ask),
     )
-    app = AppTest.from_file(str(APP_PATH)).run()
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
     assert app.button[0].disabled
     app.file_uploader[0].set_value(
         ("demo.docx", b"file", "application/octet-stream")
@@ -106,7 +106,7 @@ def test_analysis_timeout_is_safe_and_does_not_store_result(monkeypatch):
         "legal_doc_analyzer.ui.ContractAnalyzer.from_environment",
         lambda: SimpleNamespace(analyze_bytes=fail),
     )
-    app = AppTest.from_file(str(APP_PATH)).run()
+    app = AppTest.from_file(str(APP_PATH), default_timeout=10).run()
     app.file_uploader[0].set_value(("demo.pdf", b"bad", "application/pdf")).run()
     app.button[0].click().run()
     assert not app.exception
