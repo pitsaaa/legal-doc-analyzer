@@ -937,11 +937,14 @@ def _save_deterministic_docx(document: DocxDocument, path: Path) -> bytes:
     normalized = io.BytesIO()
     with (
         zipfile.ZipFile(raw, "r") as src,
-        zipfile.ZipFile(normalized, "w", compression=zipfile.ZIP_DEFLATED) as dst,
+        zipfile.ZipFile(normalized, "w", compression=zipfile.ZIP_STORED) as dst,
     ):
         for name in sorted(src.namelist()):
             info = zipfile.ZipInfo(filename=name, date_time=FIXED_ZIP_TIME)
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
+            info.create_system = 0
+            info.external_attr = 0
+            info.flag_bits = 0
             dst.writestr(info, src.read(name))
     payload = normalized.getvalue()
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -8,7 +8,7 @@
       "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
       "url": "synthetic://synth-it-services-risks",
       "file": "synth-it-services-risks.docx",
-      "file_sha256": "b266d4967efd6649deec5fa45dc9e81ddafbf011edfe255a50bff8328a156c6f",
+      "file_sha256": "ee7d52e43a7d14d7ed2a9d8dc92dac3ba3cc5de7b2b0798e49d0d423c4880274",
       "text_sha256": "80ac96390ccc426e841aca4ea68e9dbbec9d2de990f0bc8fcc0ab00cf18a4056",
       "fields": {
         "parties": {
@@ -151,7 +151,7 @@
       "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
       "url": "synthetic://synth-office-lease-renewal",
       "file": "synth-office-lease-renewal.docx",
-      "file_sha256": "3ace41b1ed7bd5a972ebf7e94cd27e04562494e3ed56fc5dc1cb3c1751eb56af",
+      "file_sha256": "2537ba2942ad75a905cbb40055e5caa55aa9e1fe3f4f6d1b264ba6a77cc8e0ea",
       "text_sha256": "dde662e60aede006d2036331bf52783d82d6250f5fc721100efc800d1d13559a",
       "fields": {
         "parties": {
@@ -294,7 +294,7 @@
       "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
       "url": "synthetic://synth-supply-balanced",
       "file": "synth-supply-balanced.docx",
-      "file_sha256": "745667922e5b4720bb656dfaa3cc4a39d92fa65fb6b5d299bf1f048f48d99010",
+      "file_sha256": "874e3a137f58d5d347b58193d49e280a2c57b966dd990dc2a0489e79e8cdf7b6",
       "text_sha256": "a4ec600d7f514631c096d0388108edf39fd2721162dee509a7aee1df5321204c",
       "fields": {
         "parties": {
@@ -437,7 +437,7 @@
       "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
       "url": "synthetic://synth-consulting-asymmetric",
       "file": "synth-consulting-asymmetric.docx",
-      "file_sha256": "1fe13b5225b3a0fbb4f8f529127c3dd1a8fc40e35284a22b0976f4d1b8485790",
+      "file_sha256": "1e00179fdeb6a4c6d5bb29ab6a1b2572194c616008df1b7b055832dedaef3688",
       "text_sha256": "47df9d10e519498e991d05041150142a1e740ac1f6dabcfef5cb80118098b529",
       "fields": {
         "parties": {
@@ -568,7 +568,7 @@
       "source_page": "synthetic://legal-doc-analyzer/synthetic_data.py",
       "url": "synthetic://synth-nda-minimal",
       "file": "synth-nda-minimal.docx",
-      "file_sha256": "09d15676c0d999e5c7ca50b508d56093dca077030836881938ddbb8ea3566350",
+      "file_sha256": "e1efd68d74220e88e81f0876122e3edcee1d7716bb22dfb22feaebce0ef1246b",
       "text_sha256": "582a1e4f3474df580480b2a4df8fc7c57f64e69919b952c3a9feff437b626032",
       "fields": {
         "parties": {
