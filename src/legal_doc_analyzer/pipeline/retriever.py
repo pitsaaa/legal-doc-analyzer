@@ -26,6 +26,22 @@ __all__ = [
 
 LOGGER = logging.getLogger(__name__)
 TOKEN_RE = re.compile(r"[а-яёa-z0-9]+", re.IGNORECASE)
+PRICE_QUERY_RE = re.compile(
+    r"цен[аеуы]|стоимост|сумм[аеуы]|вознагражден|оплат|рубл", re.IGNORECASE
+)
+PRICE_CLAUSE_RE = re.compile(
+    r"(?:составля\w*|определя\w*\s+.*в\s+размере|равн[аоы]).*(?:руб|₽|коп)"
+    r"|\b\d[\d\s]{2,}(?:[.,]\d{1,2})?\s*(?:\([^)]{3,80}\)\s*)?(?:руб|₽)",
+    re.IGNORECASE,
+)
+DATE_QUERY_RE = re.compile(
+    r"дат[аеуы]|до\s+как\w+|вступа\w*\s+в\s+силу|срок\s+(?:действи|исполнени)",
+    re.IGNORECASE,
+)
+DATE_CLAUSE_RE = re.compile(
+    r"\b\d{1,2}\.\d{2}\.\d{4}\b|\b20\d{2}\s*(?:г\.|год)|вступает\s+в\s+силу|действует\s+(?:до|по|бессрочно)",
+    re.IGNORECASE,
+)
 FloatArray = NDArray[np.float32]
 
 
@@ -250,6 +266,14 @@ class ClauseIndex:
             for clause in clauses
         ]
         tokenized = [_tokenize(text) or ["empty"] for text in corpus_texts]
+        self._clauses_lower = [
+            f"{clause.section_title} {clause.text}".lower().replace("ё", "е")
+            for clause in clauses
+        ]
+        self._section_tokens = [
+            set(_tokenize(clause.section_title)) for clause in clauses
+        ]
+        self._clause_tokens = [set(tokens) for tokens in tokenized]
         self._bm25 = BM25Okapi(tokenized) if clauses else None
         self._matrix = (
             self._embedder.embed_passages(corpus_texts)
@@ -279,6 +303,14 @@ class ClauseIndex:
         dense_ranks = {int(idx): rank + 1 for rank, idx in enumerate(dense_order)}
 
         rrf_k = 20.0
+        query_set = set(query_tokens)
+        query_bigrams = [
+            f"{query_tokens[i]} {query_tokens[i + 1]}"
+            for i in range(len(query_tokens) - 1)
+            if len(query_tokens[i]) >= 3 and len(query_tokens[i + 1]) >= 3
+        ]
+        is_price_query = bool(PRICE_QUERY_RE.search(query))
+        is_date_query = bool(DATE_QUERY_RE.search(query))
         results: list[RetrievedClause] = []
         for idx, clause in enumerate(self.clauses):
             b_score = float(bm25_scores[idx])
@@ -286,7 +318,23 @@ class ClauseIndex:
             rrf = (1.0 / (rrf_k + bm25_ranks[idx]) if b_score > 0 else 0.0) + (
                 1.0 / (rrf_k + dense_ranks[idx]) if d_score > 0 else 0.0
             )
-            combined = rrf + 0.05 * max(d_score, 0.0)
+            bonus = 0.0
+            if query_set and self._section_tokens[idx] & query_set:
+                sec_hits = len(self._section_tokens[idx] & query_set)
+                bonus += min(0.015 * sec_hits, 0.03)
+            if query_bigrams:
+                clause_tokens_list = _tokenize(self._clauses_lower[idx])
+                clause_bigrams = {
+                    f"{clause_tokens_list[i]} {clause_tokens_list[i + 1]}"
+                    for i in range(len(clause_tokens_list) - 1)
+                }
+                if any(bg in clause_bigrams for bg in query_bigrams):
+                    bonus += 0.02
+            if is_price_query and PRICE_CLAUSE_RE.search(clause.text):
+                bonus += 0.025
+            if is_date_query and DATE_CLAUSE_RE.search(clause.text):
+                bonus += 0.025
+            combined = rrf + 0.05 * max(d_score, 0.0) + bonus
             if combined > 0:
                 results.append(
                     RetrievedClause(

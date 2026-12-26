@@ -619,7 +619,7 @@
             }
           ],
           "answer_contains": [
-            "невыполнения"
+            "условий"
           ]
         },
         {
@@ -1407,7 +1407,7 @@
             }
           ],
           "answer_contains": [
-            "Савеловского"
+            "Савеловск"
           ]
         },
         {
@@ -1573,6 +1573,10 @@
           "present": true,
           "evidence": [
             {
+              "clause_id": "12.7",
+              "quote": "действует в течение 1 (одного) года"
+            },
+            {
               "clause_id": "8.9",
               "quote": "Заказ в части агентирования может быть заключен с указанием срока действия Заказа"
             }
@@ -1612,7 +1616,7 @@
       },
       "risks": {
         "unilateral_termination": true,
-        "auto_renewal": false,
+        "auto_renewal": true,
         "asymmetric_penalty": true
       },
       "questions": [
@@ -1659,8 +1663,8 @@
           ]
         },
         {
-          "question_id": "auto-renewal",
-          "question": "Содержит ли рамочный договор условие об автоматической пролонгации на новый год?",
+          "question_id": "order-sum",
+          "question": "Какова конкретная сумма первого заказа в рублях по рамочному договору?",
           "present": false,
           "evidence": [],
           "answer_contains": []

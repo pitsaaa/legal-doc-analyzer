@@ -333,3 +333,46 @@ def test_unilateral_change_is_not_classified_as_unilateral_termination():
         transport=httpx.MockTransport(dispatch),
     )
     assert analyze_risks(index, client) == []
+
+
+def test_per_field_candidate_selection_does_not_starve_late_sections():
+    from legal_doc_analyzer.pipeline.extractor import _select_group_candidates
+
+    lines = ["ДОГОВОР\nООО «А» (Заказчик) и ООО «Б» (Исполнитель).\n\n1. ПРЕДМЕТ"]
+    for i in range(1, 20):
+        lines.append(f"1.{i}. Подробное описание услуги номер {i}.")
+    lines.append("\n2. ЦЕНА\n2.1. Цена договора составляет 500 000 рублей.")
+    lines.append(
+        "\n10. СРОК ДЕЙСТВИЯ\n"
+        "10.1. Договор вступает в силу с даты подписания и действует до 31.12.2026."
+    )
+    lines.append("\n11. ОТВЕТСТВЕННОСТЬ")
+    for i in range(1, 20):
+        lines.append(f"11.{i}. Ответственность за нарушение обязательства {i}.")
+    lines.append(
+        "\n12. РАСТОРЖЕНИЕ\n"
+        "12.1. Заказчик вправе в одностороннем порядке отказаться от исполнения."
+    )
+    lines.append(
+        "\n13. СПОРЫ\n13.1. Споры рассматриваются в Арбитражном суде города Москвы."
+    )
+    doc = parse_contract_bytes("\n".join(lines).encode("utf-8"), "long.txt")
+    index = ClauseIndex(segment_contract(doc))
+
+    g1_ids = {
+        c.unique_id
+        for c in _select_group_candidates(
+            index, ("parties", "subject", "price", "term")
+        )
+    }
+    assert "2.1" in g1_ids
+    assert "10.1" in g1_ids
+
+    g2_ids = {
+        c.unique_id
+        for c in _select_group_candidates(
+            index, ("liability", "termination", "jurisdiction")
+        )
+    }
+    assert "12.1" in g2_ids
+    assert "13.1" in g2_ids
