@@ -26,6 +26,8 @@ build/
 !/reports/README.md
 !/reports/baselines-2026-11-23.md
 !/reports/eval-ru-corpus-2026-12-26.md
+!/reports/ru-dev-15-summary.json
+!/reports/ru-test-35-summary.json
 !/reports/checkpoints/
 /reports/checkpoints/*
 !/reports/checkpoints/checkpoint-2-2026-12-11.md

@@ -1,0 +1,252 @@
+{
+  "split": "test-35",
+  "manifest": "data/ru-test-35.json",
+  "documents": 35,
+  "questions": 140,
+  "metrics": {
+    "annotation_status": "draft",
+    "documents": 35,
+    "total_documents": 35,
+    "partial": false,
+    "failed_documents": 0,
+    "field_presence": {
+      "tp": 230,
+      "fp": 5,
+      "fn": 2,
+      "precision": 0.9787234042553191,
+      "recall": 0.9913793103448276,
+      "f1": 0.9850107066381156
+    },
+    "risk_presence": {
+      "tp": 42,
+      "fp": 0,
+      "fn": 6,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+    },
+    "field_evidence_accuracy": 0.8693877551020408,
+    "questions": 140,
+    "total_questions": 140,
+    "answerable_accuracy": 0.9071428571428571,
+    "answer_evidence_accuracy": 0.8785714285714286,
+    "answer_fact_accuracy": 0.8428571428571429,
+    "retrieval_hit_at_6": 0.9238095238095239,
+    "citation_verbatim_rate": 1.0,
+    "verified_citations": 1334,
+    "citations": 1334,
+    "retrieval": {
+      "queries": 105,
+      "mrr": 0.80746,
+      "at_k": {
+        "1": {
+          "k": 1,
+          "accuracy": 0.733333,
+          "hit_rate": 0.733333,
+          "precision": 0.733333,
+          "recall": 0.733333,
+          "f1": 0.733333,
+          "harmonic_f1": 0.733333,
+          "micro_precision": 0.733333,
+          "micro_recall": 0.733333,
+          "micro_f1": 0.733333
+        },
+        "3": {
+          "k": 3,
+          "accuracy": 0.866667,
+          "hit_rate": 0.866667,
+          "precision": 0.288889,
+          "recall": 0.866667,
+          "f1": 0.433333,
+          "harmonic_f1": 0.433333,
+          "micro_precision": 0.288889,
+          "micro_recall": 0.866667,
+          "micro_f1": 0.433333
+        },
+        "6": {
+          "k": 6,
+          "accuracy": 0.92381,
+          "hit_rate": 0.92381,
+          "precision": 0.153968,
+          "recall": 0.92381,
+          "f1": 0.263946,
+          "harmonic_f1": 0.263945,
+          "micro_precision": 0.153968,
+          "micro_recall": 0.92381,
+          "micro_f1": 0.263945
+        }
+      }
+    }
+  },
+  "per_risk": {
+    "unilateral_termination": {
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "null_excluded": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "auto_renewal": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "null_excluded": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "asymmetric_penalty": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 6,
+      "tn": 9,
+      "null_excluded": 14,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.666667
+    }
+  },
+  "offline_rag_fields": {
+    "v1": {
+      "queries": 232,
+      "mrr": 0.317098,
+      "at_k": {
+        "1": {
+          "k": 1,
+          "accuracy": 0.159483,
+          "hit_rate": 0.159483,
+          "precision": 0.159483,
+          "recall": 0.157328,
+          "f1": 0.158046,
+          "harmonic_f1": 0.158398,
+          "micro_precision": 0.159483,
+          "micro_recall": 0.15678,
+          "micro_f1": 0.15812
+        },
+        "3": {
+          "k": 3,
+          "accuracy": 0.418103,
+          "hit_rate": 0.418103,
+          "precision": 0.140805,
+          "recall": 0.413793,
+          "f1": 0.209483,
+          "harmonic_f1": 0.210113,
+          "micro_precision": 0.140805,
+          "micro_recall": 0.415254,
+          "micro_f1": 0.210301
+        },
+        "6": {
+          "k": 6,
+          "accuracy": 0.612069,
+          "hit_rate": 0.612069,
+          "precision": 0.104167,
+          "recall": 0.612069,
+          "f1": 0.177648,
+          "harmonic_f1": 0.178035,
+          "micro_precision": 0.104167,
+          "micro_recall": 0.614407,
+          "micro_f1": 0.178133
+        }
+      }
+    },
+    "v2": {
+      "queries": 232,
+      "mrr": 0.405603,
+      "at_k": {
+        "1": {
+          "k": 1,
+          "accuracy": 0.271552,
+          "hit_rate": 0.271552,
+          "precision": 0.271552,
+          "recall": 0.269397,
+          "f1": 0.270115,
+          "harmonic_f1": 0.27047,
+          "micro_precision": 0.271552,
+          "micro_recall": 0.266949,
+          "micro_f1": 0.269231
+        },
+        "3": {
+          "k": 3,
+          "accuracy": 0.49569,
+          "hit_rate": 0.49569,
+          "precision": 0.166667,
+          "recall": 0.491379,
+          "f1": 0.248276,
+          "harmonic_f1": 0.248909,
+          "micro_precision": 0.166667,
+          "micro_recall": 0.491525,
+          "micro_f1": 0.248927
+        },
+        "6": {
+          "k": 6,
+          "accuracy": 0.650862,
+          "hit_rate": 0.650862,
+          "precision": 0.110632,
+          "recall": 0.650862,
+          "f1": 0.188732,
+          "harmonic_f1": 0.189118,
+          "micro_precision": 0.110632,
+          "micro_recall": 0.652542,
+          "micro_f1": 0.189189
+        }
+      }
+    }
+  },
+  "judge": {
+    "judge_model": "qwen3.6-35b-a3b",
+    "annotation_status": "draft",
+    "documents": 35,
+    "total_documents": 35,
+    "partial": false,
+    "overall": {
+      "total_items": 474,
+      "evaluated_items": 474,
+      "failed_items": 0,
+      "passed_items": 427,
+      "pass_rate": 0.900844,
+      "mean_correctness": 4.6266,
+      "mean_completeness": 4.5717,
+      "mean_faithfulness": 4.5949,
+      "mean_overall": 4.5977
+    },
+    "by_target_type": {
+      "chat": {
+        "total_items": 140,
+        "evaluated_items": 140,
+        "failed_items": 0,
+        "passed_items": 128,
+        "pass_rate": 0.914286,
+        "mean_correctness": 4.6571,
+        "mean_completeness": 4.6714,
+        "mean_faithfulness": 4.7571,
+        "mean_overall": 4.6952
+      },
+      "risk": {
+        "total_items": 89,
+        "evaluated_items": 89,
+        "failed_items": 0,
+        "passed_items": 82,
+        "pass_rate": 0.921348,
+        "mean_correctness": 4.6067,
+        "mean_completeness": 4.2135,
+        "mean_faithfulness": 4.4045,
+        "mean_overall": 4.4082
+      },
+      "summary_field": {
+        "total_items": 245,
+        "evaluated_items": 245,
+        "failed_items": 0,
+        "passed_items": 217,
+        "pass_rate": 0.885714,
+        "mean_correctness": 4.6163,
+        "mean_completeness": 4.6449,
+        "mean_faithfulness": 4.5714,
+        "mean_overall": 4.6109
+      }
+    }
+  }
+}
