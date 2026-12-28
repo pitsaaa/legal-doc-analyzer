@@ -10,6 +10,8 @@ htmlcov/
 dist/
 build/
 .DS_Store
+/AGENTS.md
+/.agents/
 .env
 .env.*
 !.env.example
@@ -21,7 +23,7 @@ build/
 !/data/ru-test-35.json
 /runs/
 
-# Only reviewed aggregate experiment snapshots belong in the repository.
+# Keep only selected reports and aggregate metrics in Git.
 /reports/*
 !/reports/README.md
 !/reports/baselines-2026-11-23.md
